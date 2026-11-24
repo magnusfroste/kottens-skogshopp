@@ -38,7 +38,13 @@ const POND = {
 // Fyra nya stenar stiger upp ur vattnet – alltid närmare Grodan än Kotten själv,
 // så att varje hopp bär honom framåt mot kompisen. Stenarna sprids ut så att de
 // inte ligger ovanpå varandra och inte heller under Kotten.
-function makeSpots(from, to, wide) {
+// Storleken på en sten i pixlar, samma formel som i CSS: clamp(60px, 14vmin, 118px).
+function stoneSize() {
+  const vmin = Math.min(window.innerWidth || 800, window.innerHeight || 600);
+  return Math.min(118, Math.max(60, vmin * 0.14));
+}
+
+function makeSpots(from, to, wide, box = { w: 0, h: 0 }) {
   const pond = wide ? POND.wide : POND.tall;
   const stay = Math.hypot(from.x - to.x, from.y - to.y);
   const target = Math.max(pond.floor, stay * 0.8);
@@ -61,8 +67,11 @@ function makeSpots(from, to, wide) {
   const first = shuffle(ahead.slice(0, 16));
   const order = [...first, ...ahead.slice(16), ...behind];
 
-  const gx = wide ? 11 : 18;
-  const gy = wide ? 8 : 10;
+  // Stenarna får inte ligga ovanpå varandra. Avståndet räknas om från pixlar till
+  // procent, för en procent är olika många pixlar på bredden och höjden.
+  const want = stoneSize() * 1.2;
+  const gx = box.w ? Math.min(30, (want / box.w) * 100) : wide ? 14 : 20;
+  const gy = box.h ? Math.min(38, (want / box.h) * 100) : wide ? 22 : 14;
   const out = [];
   for (const k of [1, 0.9, 0.8]) {
     for (const p of order) {
@@ -187,6 +196,8 @@ export default function App() {
   const [stoneState, setStoneState] = useState({});
   const [locked, setLocked] = useState(false);
   const timers = useRef([]);
+  const sceneRef = useRef(null);
+  const boxRef = useRef({ w: 0, h: 0 });
 
   const later = useCallback((fn, ms) => {
     const t = setTimeout(fn, ms);
@@ -201,11 +212,29 @@ export default function App() {
   useEffect(() => clearTimers, [clearTimers]);
   useEffect(() => writeSave(save), [save]);
 
+  // Scenens storlek i pixlar behövs för att stenarna ska hamna lagom långt ifrån
+  // varandra. Första gången scenen finns läggs stenarna om.
+  useEffect(() => {
+    const el = sceneRef.current;
+    if (!el) return undefined;
+    const measure = () => {
+      const before = boxRef.current;
+      boxRef.current = { w: el.clientWidth, h: el.clientHeight };
+      if (!before.w && boxRef.current.w && screen === 'play' && !locked) {
+        setSpots(makeSpots(START[shape], FRIEND[shape], wide, boxRef.current));
+      }
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [screen, shape, wide, locked]);
+
   // Vid rotation: banan ritas om från stranden, så scenen alltid hänger ihop.
   useEffect(() => {
     if (screen === 'play' && !locked) {
       setPos(START[shape]);
-      setSpots(makeSpots(START[shape], FRIEND[shape], wide));
+      setSpots(makeSpots(START[shape], FRIEND[shape], wide, boxRef.current));
       setPerch(null);
     }
   }, [wide]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -217,7 +246,7 @@ export default function App() {
       const first = makeTask(l, 0);
       setLevel(l);
       setTask(first);
-      setSpots(makeSpots(start, FRIEND[shape], wide));
+      setSpots(makeSpots(start, FRIEND[shape], wide, boxRef.current));
       setProgress(0);
       setHeat(0);
       setStreak(0);
@@ -282,7 +311,7 @@ export default function App() {
           setHeat(newHeat);
           setTries(0);
           setTask(makeTask(level, newHeat, task));
-          setSpots(makeSpots(landing, FRIEND[shape], wide));
+          setSpots(makeSpots(landing, FRIEND[shape], wide, boxRef.current));
           setMood('glad');
           setFeedback(null);
           setStoneState({});
@@ -395,7 +424,7 @@ export default function App() {
             </button>
           </section>
 
-          <section className={`scene ${shape}`} aria-label="Bäcken med stenar och Grodan på andra sidan">
+          <section ref={sceneRef} className={`scene ${shape}`} aria-label="Bäcken med stenar och Grodan på andra sidan">
             <div className="sun" aria-hidden="true" />
             <div className="trees" aria-hidden="true">
               <Tree style={{ left: '2%', width: '9%' }} />

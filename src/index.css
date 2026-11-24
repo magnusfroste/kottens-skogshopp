@@ -189,6 +189,16 @@ button:focus-visible {
   line-height: 1.35;
 }
 
+/* Låg skärm (t ex liggande mobil): korta ner instruktionen så båda banorna syns. */
+@media (max-height: 640px) {
+  .start { gap: 8px; }
+  .how, .track-info, .track .level-info, .start-kotten { display: none; }
+  .track { flex-direction: row; align-items: center; padding: 8px; }
+  .track-head { width: 30%; }
+  .track .level-card { padding: 6px 4px; }
+  .track .level-stars { font-size: 0.85rem; }
+}
+
 /* Två banor på startsidan: siffror och symboler. */
 .tracks {
   flex: 1;
@@ -221,7 +231,9 @@ button:focus-visible {
   background: var(--card);
   border: 2px solid var(--card-edge);
 }
-.track-badge .symbol-svg { width: 76%; }
+.track-badge { position: relative; }
+/* Ett SVG i en gridcell har ingen bredd att räkna procent mot – ge den en yta i stället. */
+.track-badge .symbol-svg { position: absolute; inset: 12%; width: auto; height: auto; }
 .track-number { font-weight: 800; font-size: clamp(0.9rem, 2vmin, 1.15rem); color: var(--ink-soft); }
 .track-name { margin: 0; font-size: clamp(1rem, 2.4vmin, 1.35rem); font-weight: 800; }
 .track-info { margin: 0; font-size: clamp(0.8rem, 1.8vmin, 0.95rem); color: var(--ink-soft); }
@@ -306,6 +318,7 @@ button:focus-visible {
   gap: clamp(10px, 2vmin, 20px);
 }
 .match-symbol {
+  position: relative;
   flex: none;
   width: clamp(58px, 11vmin, 96px);
   aspect-ratio: 1;
@@ -322,6 +335,7 @@ button:focus-visible {
   from { transform: scale(0.7); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
 }
+.match-symbol .symbol-svg { position: absolute; inset: 14%; width: auto; height: auto; }
 .match-question { font-size: clamp(1.2rem, 3.4vmin, 2rem); }
 .task {
   margin: 0;
@@ -485,7 +499,7 @@ button:focus-visible {
 .symbol-svg { width: 100%; height: auto; display: block; }
 .stone-symbol {
   position: absolute;
-  width: 56%;
+  width: 64%;
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
 }
 .stone-mark {
