@@ -318,11 +318,48 @@ button:focus-visible {
   to { transform: translateX(2px); }
 }
 
-.goal { position: absolute; transform: translate(-50%, -50%); width: clamp(34px, 7vmin, 60px); }
-.goal-star { width: 100%; height: auto; animation: glow 3.5s ease-in-out infinite alternate; }
-@keyframes glow {
-  from { transform: scale(1); }
-  to { transform: scale(1.12); }
+/* Grodan på andra stranden – målet för banan. */
+.friend {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(58px, 13vmin, 110px);
+  z-index: 1;
+}
+.friend .grodan-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: relative;
+  animation: bob 3.6s ease-in-out infinite alternate;
+}
+.friend-glow {
+  position: absolute;
+  inset: -45% -35%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(247, 233, 176, 0.5), transparent 70%);
+}
+@keyframes bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-7%); }
+}
+
+/* Spår av stenar som Kotten redan hoppat på. */
+.trail-stone {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(0.7);
+  width: clamp(56px, 13vmin, 108px);
+  display: grid;
+  place-items: center;
+  opacity: 0.7;
+  z-index: 1;
+}
+.trail-stone .stone-svg { width: 100%; height: auto; display: block; }
+.trail-number {
+  position: absolute;
+  font-size: clamp(1.1rem, 3.8vmin, 1.8rem);
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
 }
 
 /* --- Stenar --- */
@@ -330,13 +367,48 @@ button:focus-visible {
 .stone {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: clamp(66px, 15vmin, 128px);
+  width: clamp(60px, 14vmin, 118px);
   padding: 0;
   display: grid;
   place-items: center;
   transition: transform 0.15s ease;
+  z-index: 2;
 }
 .stone:active { transform: translate(-50%, -50%) scale(0.94); }
+.stone-inner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  /* Nya stenar stiger upp ur vattnet. */
+  animation: rise 0.6s cubic-bezier(0.22, 0.9, 0.34, 1.06) both;
+  animation-delay: var(--delay, 0ms);
+}
+@keyframes rise {
+  0% { opacity: 0; transform: translateY(55%) scale(0.78); }
+  55% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+.stone-inner::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  width: 118%;
+  height: 40%;
+  border-radius: 50%;
+  border: 2px solid var(--wave);
+  transform: translate(-50%, 0) scale(0.4);
+  opacity: 0;
+  pointer-events: none;
+  animation: ripple 1s ease-out both;
+  animation-delay: var(--delay, 0ms);
+}
+@keyframes ripple {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.4); }
+  30% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate(-50%, 0) scale(1.45); }
+}
 .stone-svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 4px 4px var(--shadow)); }
 .stone-number {
   position: absolute;
@@ -379,6 +451,7 @@ button:focus-visible {
   transform: translate(-50%, -92%);
   transition: left 0.65s ease-in-out, top 0.65s ease-in-out;
   pointer-events: none;
+  z-index: 3;
 }
 .kotten .kotten-svg { width: 100%; height: auto; display: block; position: relative; }
 .kotten-shadow {
@@ -468,13 +541,19 @@ button:focus-visible {
   gap: clamp(8px, 1.8vmin, 16px);
   text-align: center;
 }
-.win-kotten { position: relative; width: clamp(110px, 26vmin, 200px); }
-.win-kotten .kotten-svg { width: 100%; height: auto; display: block; }
+.win-kotten {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(4px, 1.6vmin, 14px);
+}
+.win-kotten .kotten-svg { width: clamp(96px, 22vmin, 165px); height: auto; display: block; }
+.win-friend { width: clamp(66px, 15vmin, 112px); height: auto; }
 .win-star {
   position: absolute;
-  top: -14%;
-  right: -18%;
-  width: 44%;
+  top: -10%;
+  right: 4%;
+  width: clamp(44px, 10vmin, 76px);
   height: auto;
   animation: star-pop 0.8s ease;
 }

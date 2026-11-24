@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Kotten from './Kotten.jsx';
+import Grodan from './Grodan.jsx';
 import {
   LEVELS,
   GOAL,
@@ -13,23 +14,66 @@ import {
   speak,
 } from './game.js';
 
-// Platser i scenen, i procent. Liggande och stående läge.
-const SLOTS = {
-  wide: [
-    { x: 32, y: 62 },
-    { x: 48, y: 42 },
-    { x: 64, y: 66 },
-    { x: 80, y: 46 },
-  ],
-  tall: [
-    { x: 34, y: 70 },
-    { x: 70, y: 70 },
-    { x: 34, y: 42 },
-    { x: 70, y: 42 },
-  ],
-};
-const HOME = { wide: { x: 9, y: 66 }, tall: { x: 10, y: 88 } };
-const GOAL_POS = { wide: { x: 94, y: 52 }, tall: { x: 91, y: 16 } };
+// Kotten börjar på vänstra stranden och ska över bäcken till Grodan.
+const START = { wide: { x: 9, y: 66 }, tall: { x: 8, y: 88 } };
+const FRIEND = { wide: { x: 91, y: 46 }, tall: { x: 52, y: 14 } };
+
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Fyra nya stenar stiger upp ur vattnet, alltid en bit framför Kotten och en bit
+// från Grodan. De väljs bland platser i bäcken med så stort avstånd att de aldrig
+// hamnar på samma ställe eller ovanpå varandra.
+function makeSpots(from, to, wide) {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const d = Math.hypot(dx, dy) || 1;
+  const ux = dx / d;
+  const uy = dy / d;
+  const vx = -uy;
+  const vy = ux;
+
+  const pool = [];
+  for (let x = 18; x <= 84; x += 4) {
+    for (let y = 32; y <= 85; y += 4) {
+      const ahead = (x - from.x) * ux + (y - from.y) * uy;
+      const side = Math.abs((x - from.x) * vx + (y - from.y) * vy);
+      if (
+        Math.hypot(x - to.x, y - to.y) >= 30 &&
+        ahead >= -4 &&
+        Math.hypot(x - from.x, y - from.y) >= 12 &&
+        side <= 45
+      ) {
+        pool.push({ x, y });
+      }
+    }
+  }
+
+  const shuffled = shuffle(pool);
+  const gx = wide ? 11 : 18;
+  const gy = wide ? 8 : 10;
+  const out = [];
+  for (const k of [1, 0.92, 0.8]) {
+    for (const p of shuffled) {
+      if (out.includes(p)) continue;
+      if (out.every((q) => Math.abs(p.x - q.x) >= gx * k || Math.abs(p.y - q.y) >= gy * k)) {
+        out.push(p);
+        if (out.length === 4) return out;
+      }
+    }
+  }
+  for (const p of shuffled) {
+    if (!out.includes(p)) out.push(p);
+    if (out.length === 4) break;
+  }
+  return out;
+}
 
 function useWide() {
   const query = '(min-aspect-ratio: 1/1)';
@@ -91,42 +135,53 @@ function SoundIcon({ on }) {
   );
 }
 
-function Stone({ value, state, onPick, slot }) {
+function StoneShape() {
+  return (
+    <svg viewBox="0 0 100 84" className="stone-svg" aria-hidden="true">
+      <path
+        d="M14 62 C4 46 12 22 32 14 C50 6 76 8 88 24 C98 38 94 60 78 70 C58 82 26 78 14 62 Z"
+        fill="var(--stone)"
+        stroke="var(--stone-edge)"
+        strokeWidth="4"
+      />
+      <path d="M28 26 C36 18 52 16 62 20" stroke="var(--stone-light)" strokeWidth="6" fill="none" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function Stone({ value, state, onPick, slot, index }) {
   return (
     <button
       type="button"
       className={`stone ${state || ''}`}
-      style={{ left: `${slot.x}%`, top: `${slot.y}%` }}
-      onClick={() => onPick(value)}
+      style={{ left: `${slot.x}%`, top: `${slot.y}%`, '--delay': `${index * 80}ms` }}
+      onClick={() => onPick(value, index)}
       aria-label={`Sten med talet ${value}`}
     >
-      <svg viewBox="0 0 100 84" className="stone-svg" aria-hidden="true">
-        <path
-          d="M14 62 C4 46 12 22 32 14 C50 6 76 8 88 24 C98 38 94 60 78 70 C58 82 26 78 14 62 Z"
-          fill="var(--stone)"
-          stroke="var(--stone-edge)"
-          strokeWidth="4"
-        />
-        <path d="M28 26 C36 18 52 16 62 20" stroke="var(--stone-light)" strokeWidth="6" fill="none" strokeLinecap="round" />
-      </svg>
-      <span className="stone-number">{value}</span>
-      {state === 'right' && <span className="stone-mark ok" aria-hidden="true">✓</span>}
-      {state === 'wrong' && <span className="stone-mark no" aria-hidden="true">✗</span>}
+      <span className="stone-inner">
+        <StoneShape />
+        <span className="stone-number">{value}</span>
+        {state === 'right' && <span className="stone-mark ok" aria-hidden="true">✓</span>}
+        {state === 'wrong' && <span className="stone-mark no" aria-hidden="true">✗</span>}
+      </span>
     </button>
   );
 }
 
 export default function App() {
   const wide = useWide();
+  const shape = wide ? 'wide' : 'tall';
   const [save, setSave] = useState(loadSave);
   const [screen, setScreen] = useState('start');
   const [level, setLevel] = useState(LEVELS[0]);
   const [task, setTask] = useState(null);
+  const [spots, setSpots] = useState([]);
   const [progress, setProgress] = useState(0);
   const [heat, setHeat] = useState(0);
   const [streak, setStreak] = useState(0);
   const [tries, setTries] = useState(0);
-  const [pos, setPos] = useState(HOME.wide);
+  const [pos, setPos] = useState(START.wide);
+  const [trail, setTrail] = useState([]);
   const [mood, setMood] = useState('glad');
   const [hopping, setHopping] = useState(false);
   const [feedback, setFeedback] = useState(null);
@@ -147,30 +202,38 @@ export default function App() {
   useEffect(() => clearTimers, [clearTimers]);
   useEffect(() => writeSave(save), [save]);
 
-  // Vid rotation: Kotten tillbaka till sin plats, så scenen alltid hänger ihop.
+  // Vid rotation: banan ritas om från stranden, så scenen alltid hänger ihop.
   useEffect(() => {
-    if (screen === 'play' && !locked) setPos(HOME[wide ? 'wide' : 'tall']);
+    if (screen === 'play' && !locked) {
+      setPos(START[shape]);
+      setSpots(makeSpots(START[shape], FRIEND[shape], wide));
+      setTrail([]);
+    }
   }, [wide]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const startLevel = useCallback(
     (l) => {
       clearTimers();
+      const start = START[shape];
       const first = makeTask(l, 0);
       setLevel(l);
       setTask(first);
+      setSpots(makeSpots(start, FRIEND[shape], wide));
       setProgress(0);
       setHeat(0);
       setStreak(0);
       setTries(0);
-      setPos(HOME[wide ? 'wide' : 'tall']);
+      setPos(start);
+      setTrail([]);
       setMood('glad');
       setFeedback(null);
       setStoneState({});
       setLocked(false);
+      setHopping(false);
       setScreen('play');
       if (save.sound) speak(taskSpeech(first));
     },
-    [clearTimers, save.sound, wide],
+    [clearTimers, save.sound, shape, wide],
   );
 
   const goHome = useCallback(() => {
@@ -184,17 +247,17 @@ export default function App() {
 
   const toggleSound = () => setSave((s) => ({ ...s, sound: !s.sound }));
 
-  const onPick = (value) => {
+  const onPick = (value, index) => {
     if (locked || !task || screen !== 'play') return;
-    const index = task.options.indexOf(value);
-    const shape = wide ? 'wide' : 'tall';
 
     if (value === task.answer) {
+      const landing = spots[index] || START[shape];
       setLocked(true);
       setStoneState({ [index]: 'right' });
       setMood('hopp');
       setHopping(true);
-      setPos(SLOTS[shape][index]);
+      setPos(landing);
+      setTrail((t) => [...t, { x: landing.x, y: landing.y, value }].slice(-6));
       setFeedback({ kind: 'ok', text: praise() });
       tone([[660, 0.12], [880, 0.2]], save.sound);
 
@@ -205,18 +268,19 @@ export default function App() {
       later(() => {
         setHopping(false);
         if (next >= GOAL) {
-          setPos(GOAL_POS[shape]);
+          setPos(FRIEND[shape]);
           setMood('stjarna');
+          setFeedback({ kind: 'ok', text: 'Äntligen framme! Hej Grodan!' });
           tone([[523, 0.14], [659, 0.14], [784, 0.14], [1047, 0.3]], save.sound);
           setSave((s) => ({ ...s, stars: { ...s.stars, [level.id]: (s.stars[level.id] || 0) + 1 } }));
-          later(() => setScreen('win'), 800);
+          later(() => setScreen('win'), 1000);
         } else {
           setProgress(next);
           setStreak(newStreak);
           setHeat(newHeat);
           setTries(0);
           setTask(makeTask(level, newHeat, task));
-          setPos(HOME[shape]);
+          setSpots(makeSpots(landing, FRIEND[shape], wide));
           setMood('glad');
           setFeedback(null);
           setStoneState({});
@@ -240,7 +304,7 @@ export default function App() {
   };
 
   const readTask = () => task && speak(taskSpeech(task));
-  const shape = wide ? 'wide' : 'tall';
+  const how = 'Kotten ska över bäcken till sin bästa kompis Grodan. Tryck på stenen med rätt svar, så hoppar Kotten dit. Tio rätt, sedan är han framme!';
 
   return (
     <div className="game">
@@ -252,7 +316,7 @@ export default function App() {
             </div>
             <div>
               <h1>Kottens skogshopp</h1>
-              <p className="tagline">Hjälp Kotten över bäcken!</p>
+              <p className="tagline">Hoppa över bäcken till Grodan!</p>
             </div>
             <button type="button" className="round-btn" onClick={toggleSound} aria-pressed={save.sound} aria-label={save.sound ? 'Stäng av ljud' : 'Sätt på ljud'}>
               <SoundIcon on={save.sound} />
@@ -260,8 +324,8 @@ export default function App() {
           </header>
 
           <p className="how">
-            Tryck på stenen med rätt svar, så hoppar Kotten dit. Tio rätt och Kotten är framme!
-            <button type="button" className="speak-btn" onClick={() => speak('Tryck på stenen med rätt svar, så hoppar Kotten dit. Tio rätt och Kotten är framme!')} aria-label="Läs upp instruktionen">
+            {how}
+            <button type="button" className="speak-btn" onClick={() => speak(how)} aria-label="Läs upp instruktionen">
               <SpeakerIcon />
             </button>
           </p>
@@ -304,7 +368,7 @@ export default function App() {
             </button>
           </section>
 
-          <section className={`scene ${shape}`} aria-label="Bäcken med stenar">
+          <section className={`scene ${shape}`} aria-label="Bäcken med stenar och Grodan på andra sidan">
             <div className="sun" aria-hidden="true" />
             <div className="trees" aria-hidden="true">
               <Tree style={{ left: '2%', width: '9%' }} />
@@ -320,12 +384,28 @@ export default function App() {
                 <path d="M8 48 Q16 44 24 48 T40 48 T56 48 T72 48 T88 48" />
               </svg>
             </div>
-            <div className="goal" style={{ left: `${GOAL_POS[shape].x}%`, top: `${GOAL_POS[shape].y}%` }} aria-hidden="true">
-              <Star className="goal-star" />
+
+            {trail.map((s, i) => (
+              <div key={`${i}-${s.x}-${s.y}`} className="trail-stone" style={{ left: `${s.x}%`, top: `${s.y}%` }} aria-hidden="true">
+                <StoneShape />
+                <span className="trail-number">{s.value}</span>
+              </div>
+            ))}
+
+            <div className="friend" style={{ left: `${FRIEND[shape].x}%`, top: `${FRIEND[shape].y}%` }}>
+              <span className="friend-glow" aria-hidden="true" />
+              <Grodan />
             </div>
 
             {task.options.map((value, i) => (
-              <Stone key={`${progress}-${i}`} value={value} slot={SLOTS[shape][i]} state={stoneState[i]} onPick={onPick} />
+              <Stone
+                key={`${progress}-${i}`}
+                value={value}
+                index={i}
+                slot={spots[i] || START[shape]}
+                state={stoneState[i]}
+                onPick={onPick}
+              />
             ))}
 
             <div className={`kotten ${hopping ? 'hopping' : ''} ${mood === 'fel' ? 'shaking' : ''}`} style={{ left: `${pos.x}%`, top: `${pos.y}%` }}>
@@ -360,10 +440,11 @@ export default function App() {
         <main className="win">
           <div className="win-kotten">
             <Kotten mood="stjarna" />
+            <Grodan className="win-friend" />
             <Star className="win-star" />
           </div>
           <h2>Du klarade det!</h2>
-          <p>Kotten kom över bäcken. Du fick en stjärna!</p>
+          <p>Kotten är framme hos sin bästa kompis Grodan. Du fick en stjärna!</p>
           <p className="win-stars">
             <Star /> Stjärnor i {level.name}: <strong>{save.stars[level.id] || 0}</strong>
           </p>
@@ -371,7 +452,7 @@ export default function App() {
             <button type="button" className="big-btn" onClick={() => startLevel(level)}>Spela igen</button>
             <button type="button" className="big-btn alt" onClick={goHome}>Välj nivå</button>
           </div>
-          <button type="button" className="speak-btn" onClick={() => speak('Du klarade det! Kotten kom över bäcken. Du fick en stjärna!')} aria-label="Läs upp">
+          <button type="button" className="speak-btn" onClick={() => speak('Du klarade det! Kotten är framme hos sin bästa kompis Grodan. Du fick en stjärna!')} aria-label="Läs upp">
             <SpeakerIcon />
           </button>
         </main>
