@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eaf4e2"/>
+      <stop offset="0.45" stop-color="#b9dcab"/>
+      <stop offset="1" stop-color="#9ccb8d"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8d4e6"/>
+      <stop offset="1" stop-color="#7fbcd6"/>
+    </linearGradient>
+    <linearGradient id="kotte" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b07a4f"/>
+      <stop offset="1" stop-color="#8a5a37"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1080" cy="90" r="70" fill="#f7e9b0" opacity="0.8"/>
+  <g>
+    <g transform="translate(60,120)"><rect x="26" y="66" width="8" height="20" rx="3" fill="#7c5a3a"/><path d="M30 4 L48 34 L12 34 Z" fill="#4f7f4a"/><path d="M30 20 L52 54 L8 54 Z" fill="#5b8f54"/><path d="M30 38 L56 74 L4 74 Z" fill="#6aa05e"/></g>
+    <g transform="translate(200,140) scale(0.8)"><rect x="26" y="66" width="8" height="20" rx="3" fill="#7c5a3a"/><path d="M30 4 L48 34 L12 34 Z" fill="#4f7f4a"/><path d="M30 20 L52 54 L8 54 Z" fill="#5b8f54"/><path d="M30 38 L56 74 L4 74 Z" fill="#6aa05e"/></g>
+    <g transform="translate(950,130) scale(0.9)"><rect x="26" y="66" width="8" height="20" rx="3" fill="#7c5a3a"/><path d="M30 4 L48 34 L12 34 Z" fill="#4f7f4a"/><path d="M30 20 L52 54 L8 54 Z" fill="#5b8f54"/><path d="M30 38 L56 74 L4 74 Z" fill="#6aa05e"/></g>
+    <g transform="translate(1100,150) scale(0.7)"><rect x="26" y="66" width="8" height="20" rx="3" fill="#7c5a3a"/><path d="M30 4 L48 34 L12 34 Z" fill="#4f7f4a"/><path d="M30 20 L52 54 L8 54 Z" fill="#5b8f54"/><path d="M30 38 L56 74 L4 74 Z" fill="#6aa05e"/></g>
+  </g>
+  <path d="M240 330 C400 300 800 300 1000 340 C1120 365 1120 520 980 550 C760 595 420 590 280 555 C150 520 140 355 240 330 Z" fill="url(#water)"/>
+  <g stroke="#ffffff" stroke-opacity="0.5" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M330 400 Q360 390 390 400 T450 400 T510 400"/>
+    <path d="M600 480 Q630 470 660 480 T720 480 T780 480"/>
+    <path d="M840 390 Q870 380 900 390 T960 390"/>
+  </g>
+  <g>
+    <g transform="translate(430,420)"><path d="M14 62 C4 46 12 22 32 14 C50 6 76 8 88 24 C98 38 94 60 78 70 C58 82 26 78 14 62 Z" fill="#cfc9bd" stroke="#a89f8f" stroke-width="4" transform="scale(1.5)"/><text x="75" y="72" font-size="52" font-weight="bold" fill="#33402c" text-anchor="middle">6</text></g>
+    <g transform="translate(640,360)"><path d="M14 62 C4 46 12 22 32 14 C50 6 76 8 88 24 C98 38 94 60 78 70 C58 82 26 78 14 62 Z" fill="#cfc9bd" stroke="#a89f8f" stroke-width="4" transform="scale(1.5)"/><text x="75" y="72" font-size="52" font-weight="bold" fill="#33402c" text-anchor="middle">7</text></g>
+    <g transform="translate(850,440)"><path d="M14 62 C4 46 12 22 32 14 C50 6 76 8 88 24 C98 38 94 60 78 70 C58 82 26 78 14 62 Z" fill="#cfc9bd" stroke="#a89f8f" stroke-width="4" transform="scale(1.5)"/><text x="75" y="72" font-size="52" font-weight="bold" fill="#33402c" text-anchor="middle">5</text></g>
+  </g>
+  <g transform="translate(250,330) scale(1.4)">
+    <rect x="42" y="112" width="11" height="20" rx="5.5" fill="#7c4f31"/><rect x="67" y="112" width="11" height="20" rx="5.5" fill="#7c4f31"/>
+    <ellipse cx="47" cy="132" rx="9" ry="5" fill="#6b4227"/><ellipse cx="73" cy="132" rx="9" ry="5" fill="#6b4227"/>
+    <ellipse cx="20" cy="82" rx="9" ry="6" fill="#8a5a37"/><ellipse cx="100" cy="82" rx="9" ry="6" fill="#8a5a37"/>
+    <path d="M60 16 C86 16 100 44 100 72 C100 100 83 120 60 120 C37 120 20 100 20 72 C20 44 34 16 60 16 Z" fill="url(#kotte)"/>
+    <g fill="#a9714b" stroke="#7c4f31" stroke-width="2"><circle cx="42" cy="98" r="11"/><circle cx="60" cy="104" r="11"/><circle cx="78" cy="98" r="11"/></g>
+    <path d="M60 18 C60 10 58 6 54 2" stroke="#5f8f4e" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="49" cy="4" rx="8" ry="4.5" fill="#7fb069" transform="rotate(-24 49 4)"/>
+    <circle cx="46" cy="58" r="12" fill="#fffdf7"/><circle cx="74" cy="58" r="12" fill="#fffdf7"/>
+    <circle cx="47" cy="60" r="6" fill="#3d2817"/><circle cx="75" cy="60" r="6" fill="#3d2817"/>
+    <circle cx="49" cy="57" r="2.2" fill="#fff"/><circle cx="77" cy="57" r="2.2" fill="#fff"/>
+    <ellipse cx="33" cy="74" rx="7" ry="5" fill="#e8a087" opacity="0.55"/><ellipse cx="87" cy="74" rx="7" ry="5" fill="#e8a087" opacity="0.55"/>
+    <path d="M48 78 Q60 90 72 78" stroke="#3d2817" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <path d="M1090 300 L1102 326 L1130 330 L1110 350 L1115 378 L1090 364 L1065 378 L1070 350 L1050 330 L1078 326 Z" fill="#f4c95d" stroke="#d9a13b" stroke-width="3"/>
+  <text x="600" y="120" font-size="72" font-weight="bold" fill="#33402c" text-anchor="middle">Kottens skogshopp</text>
+  <text x="600" y="180" font-size="34" fill="#5c6b52" text-anchor="middle">Plus och minus – hjälp Kotten över bäcken!</text>
+  <text x="600" y="600" font-size="28" fill="#33402c" text-anchor="middle" opacity="0.75">Förskoleklass till årskurs 2</text>
+</svg>
