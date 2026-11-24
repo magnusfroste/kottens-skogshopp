@@ -3,6 +3,8 @@ import Kotten from './Kotten.jsx';
 import Grodan from './Grodan.jsx';
 import SymbolIcon from './symbols.jsx';
 import TaskRow from './TaskRow.jsx';
+import Dots from './Dots.jsx';
+import LevelArt from './LevelArt.jsx';
 import Treasures from './Treasures.jsx';
 import { newTreasure } from './forest.js';
 import { makeSpots } from './spots.js';
@@ -284,8 +286,7 @@ export default function App() {
   };
 
   const readTask = () => task && speak(taskSpeech(task));
-  const how =
-    'Kotten ska över bäcken till sin bästa kompis Grodan. Välj bana: räkna siffror, hitta samma symbol eller fortsätt mönstret. Tryck på rätt sten, så hoppar Kotten dit. Tio rätt, sedan är han framme och du får en skogsskatt!';
+  const how = 'Tryck på rätt sten och hoppa till Grodan!';
 
   return (
     <div className="game">
@@ -304,12 +305,19 @@ export default function App() {
             </button>
           </header>
 
-          <p className="how">
-            {how}
+          <div className="how">
+            <span className="how-art" aria-hidden="true">
+              <span className="how-stone"><StoneShape /><SymbolIcon id="stjarna" color="#f4c95d" /></span>
+              <span className="how-arrow">→</span>
+              <Grodan className="how-grodan" />
+              <span className="how-arrow">→</span>
+              <SymbolIcon id="bar" color="#d95f8a" className="how-treasure" />
+            </span>
+            <span className="how-text">{how}</span>
             <button type="button" className="speak-btn" onClick={() => speak(how)} aria-label="Läs upp instruktionen">
               <SpeakerIcon />
             </button>
-          </p>
+          </div>
 
           <div className="tracks">
             {TRACKS.map((track) => (
@@ -324,20 +332,19 @@ export default function App() {
                         <SymbolIcon id="blom" color="#e3b341" />
                         <SymbolIcon id="lov" color="#6aa05e" />
                       </span>
+                    ) : track.id === 'count' ? (
+                      <Dots n={4} color="#4f86c6" />
                     ) : (
                       <span className="track-number">1+1</span>
                     )}
                   </span>
-                  <div>
-                    <h2 className="track-name">{track.name}</h2>
-                    <p className="track-info">{track.info}</p>
-                  </div>
+                  <h2 className="track-name">{track.name}</h2>
                 </header>
                 <div className="levels">
                   {track.levels.map((l) => (
-                    <button key={l.id} type="button" className="level-card" onClick={() => startLevel(l)}>
+                    <button key={l.id} type="button" className="level-card" onClick={() => startLevel(l)} aria-label={`${l.name}. ${l.info}`}>
                       <span className="level-name">{l.name}</span>
-                      <span className="level-info">{l.info}</span>
+                      <LevelArt level={l} />
                       <span className="level-stars" aria-label={`${save.stars[l.id] || 0} stjärnor`}>
                         <Star />
                         <span>{save.stars[l.id] || 0}</span>
@@ -410,9 +417,11 @@ export default function App() {
                 slot={spots[i] || START[shape]}
                 state={stoneState[i]}
                 onPick={onPick}
-                label={task.kind === 'math' ? `Sten med talet ${option}` : `Sten med ${option.name}`}
+                label={task.kind === 'math' ? `Sten med talet ${option}` : task.kind === 'count' ? (option.kind === 'num' ? `Sten med siffran ${option.n}` : `Sten med ${option.n} prickar`) : `Sten med ${option.name}`}
               >
-                {task.kind !== 'math' ? (
+                {task.kind === 'count' ? (
+                  option.kind === 'num' ? <span className="stone-number">{option.n}</span> : <span className="stone-dots"><Dots n={option.n} color="#4f86c6" /></span>
+                ) : task.kind !== 'math' ? (
                   <SymbolIcon id={option.symbol} color={option.color} mirror={option.mirror} className="stone-symbol" />
                 ) : (
                   <span className="stone-number">{option}</span>
@@ -433,11 +442,13 @@ export default function App() {
                   <span className="mark" aria-hidden="true">{feedback.kind === 'ok' ? '✓' : '✗'}</span> {feedback.text}
                 </>
               ) : task.kind === 'pattern' ? (
-                'Vad kommer härnäst?'
+                'Vad kommer nu?'
               ) : task.kind === 'match' ? (
-                'Var är den likadana?'
+                'Hitta samma!'
+              ) : task.kind === 'count' ? (
+                'Samma antal!'
               ) : (
-                'Var är rätt svar?'
+                'Räkna!'
               )}
             </p>
             <div className="progress" role="status" aria-label={`${progress} av ${GOAL} rätt`}>
@@ -460,13 +471,13 @@ export default function App() {
             <Star className="win-star" />
           </div>
           <h2>Du klarade det!</h2>
-          <p>Kotten är framme hos sin bästa kompis Grodan. Du fick en stjärna!</p>
+          <p>High five! Kotten är framme hos Grodan.</p>
           {gift && (
             <p className="win-gift">
               <span className="gift-symbol" aria-hidden="true">
                 <SymbolIcon id={gift.symbol} color={gift.color} />
               </span>
-              Du hittade {gift.name} till skogsskatten!
+              Ny skatt: {gift.name}!
             </p>
           )}
           <p className="win-stars">

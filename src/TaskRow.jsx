@@ -1,5 +1,6 @@
 // Uppgiften högst upp i spelet: räknetal, jämförelsesymbol eller mönsterrad.
 import SymbolIcon from './symbols.jsx';
+import Dots from './Dots.jsx';
 
 function SpeakerIcon() {
   return (
@@ -25,7 +26,7 @@ export default function TaskRow({ task, onRead }) {
               ?
             </span>
           </div>
-          <p className="task pattern-question">Vad kommer härnäst?</p>
+          <p className="task pattern-question">Vad kommer nu?</p>
         </div>
       )}
 
@@ -34,7 +35,15 @@ export default function TaskRow({ task, onRead }) {
           <span className="match-symbol" aria-hidden="true">
             <SymbolIcon id={task.target.symbol} color={task.target.color} mirror={task.target.mirror} />
           </span>
-          <p className="task match-question">Hitta den som är likadan!</p>
+          <p className="task match-question">Hitta samma!</p>
+        </div>
+      )}
+
+      {task.kind === 'count' && (
+        <div className="count-task">
+          <span className="count-target" key={`${task.target.kind}-${task.target.n}`}>
+            {task.target.kind === 'num' ? <span className="count-num">{task.target.n}</span> : <Dots n={task.target.n} color="#4f86c6" />}
+          </span>
         </div>
       )}
 

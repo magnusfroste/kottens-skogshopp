@@ -188,11 +188,21 @@ button:focus-visible {
   font-size: clamp(1rem, 2.4vmin, 1.2rem);
   line-height: 1.35;
 }
+.how-art { display: flex; align-items: center; gap: 8px; }
+.how-stone { position: relative; width: 44px; height: 34px; display: grid; place-items: center; }
+.how-stone .stone-svg { width: 100%; height: auto; }
+.how-stone .symbol-svg { position: absolute; width: 55%; }
+.how-grodan { width: 44px; height: auto; }
+.how-treasure { width: 30px; height: auto; }
+.how-arrow { font-weight: 800; color: var(--ink-soft); }
+.how-text { flex: 1; min-width: 160px; }
 
-/* Låg skärm (t ex liggande mobil): korta ner instruktionen så båda banorna syns. */
+/* Låg skärm (t ex liggande mobil): korta ner instruktionen så alla banor syns. */
 @media (max-height: 640px) {
   .start { gap: 8px; }
-  .how, .track-info, .track .level-info, .start-kotten { display: none; }
+  .how { padding: 8px 10px; }
+  .how-text, .track-info, .track .level-info, .start-kotten { display: none; }
+  .tracks { grid-template-columns: 1fr; }
   .track { flex-direction: row; align-items: center; padding: 8px; }
   .track-head { width: 30%; }
   .track .level-card { padding: 6px 4px; }
@@ -209,11 +219,12 @@ button:focus-visible {
   .win-stars { font-size: 0.95rem; }
 }
 
-/* Tre banor på startsidan: siffror, symboler och mönster. */
+/* Fyra banor på startsidan: siffror, symboler, mönster och antal. */
 .tracks {
   flex: 1;
   min-height: 0;
   display: grid;
+  grid-template-columns: repeat(2, 1fr);
   grid-auto-rows: 1fr;
   gap: clamp(8px, 1.6vmin, 14px);
 }
@@ -247,6 +258,7 @@ button:focus-visible {
 .track-pattern { position: absolute; inset: 14% 8%; display: flex; align-items: center; gap: 2px; }
 .track-badge .track-pattern .symbol-svg { position: static; inset: auto; width: 32%; height: auto; }
 .track-number { font-weight: 800; font-size: clamp(0.9rem, 2vmin, 1.15rem); color: var(--ink-soft); }
+.track-badge .dots-svg { width: 72%; height: 72%; }
 .track-name { margin: 0; font-size: clamp(1rem, 2.4vmin, 1.35rem); font-weight: 800; }
 .track-info { margin: 0; font-size: clamp(0.8rem, 1.8vmin, 0.95rem); color: var(--ink-soft); }
 
@@ -277,6 +289,10 @@ button:focus-visible {
 .level-card:active { transform: scale(0.97); }
 .level-name { font-size: clamp(1.3rem, 3.6vmin, 1.9rem); font-weight: 800; }
 .level-info { color: var(--ink-soft); font-size: clamp(0.95rem, 2.2vmin, 1.15rem); }
+.level-art { display: flex; align-items: center; justify-content: center; gap: 4px; height: clamp(28px, 5vmin, 44px); }
+.level-art .symbol-svg { width: clamp(20px, 4vmin, 32px); height: auto; }
+.level-art .dots-svg { height: 100%; width: auto; }
+.level-art-text { font-weight: 800; font-size: clamp(1rem, 2.6vmin, 1.4rem); color: var(--ink-soft); }
 .level-stars {
   display: inline-flex;
   align-items: center;
@@ -290,9 +306,10 @@ button:focus-visible {
 }
 
 @media (orientation: portrait) {
-  .levels { grid-template-columns: 1fr; }
-  .level-card { flex-direction: row; justify-content: flex-start; text-align: left; gap: 14px; }
-  .level-card .level-stars { margin-left: auto; }
+  .tracks { grid-template-columns: 1fr; }
+  .levels { grid-template-columns: repeat(3, 1fr); }
+  .level-card { flex-direction: column; justify-content: center; text-align: center; gap: 4px; padding: 6px; }
+  .level-card .level-stars { margin-left: 0; }
   .level-info { display: none; }
 }
 
@@ -349,6 +366,24 @@ button:focus-visible {
 }
 .match-symbol .symbol-svg { position: absolute; inset: 14%; width: auto; height: auto; }
 .match-question { font-size: clamp(1.2rem, 3.4vmin, 2rem); }
+
+/* Antalbanan: visa siffran eller prickmönstret stort. */
+.count-task { display: flex; align-items: center; justify-content: center; }
+.count-target {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(70px, 13vmin, 120px);
+  aspect-ratio: 1;
+  padding: 8%;
+  border-radius: 20px;
+  background: var(--card);
+  border: 3px solid var(--card-edge);
+  box-shadow: 0 3px 8px var(--shadow);
+  animation: pop 0.4s ease-out both;
+}
+.count-target .dots-svg { width: 100%; height: 100%; }
+.count-num { font-size: clamp(2.4rem, 8vmin, 4.4rem); font-weight: 800; }
 
 /* Mönsterraden: symbolerna står i rad och en ruta är tom. */
 .pattern-task {
@@ -551,6 +586,8 @@ button:focus-visible {
   width: 64%;
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
 }
+.stone-dots { position: absolute; width: 62%; height: 62%; display: grid; place-items: center; }
+.stone-dots .dots-svg { width: 100%; height: 100%; }
 .stone-mark {
   position: absolute;
   top: -8%;

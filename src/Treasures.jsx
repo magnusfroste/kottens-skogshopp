@@ -10,7 +10,7 @@ export default function Treasures({ items = [], newest = null, onRead }) {
         <span className="treasures-count">{items.length}</span>
       </header>
       {items.length === 0 ? (
-        <p className="treasures-empty">Klara en bana, så får du en skatt att samla på.</p>
+        <p className="treasures-empty">Hoppa till Grodan och hitta skatter!</p>
       ) : (
         <div className="treasure-row">
           {shown.map((t, i) => (

@@ -2,6 +2,7 @@
 
 import { SYMBOLS, MATCH_COLORS, rnd, pick, shuffle } from './forest.js';
 import { PATTERN_LEVELS, makePatternTask, patternSpeech, patternHint } from './patterns.js';
+import { COUNT_LEVELS, makeCountTask, countSpeech, countHint } from './counts.js';
 
 export { SYMBOLS, MATCH_COLORS };
 
@@ -18,9 +19,10 @@ export const MATCH_LEVELS = [
 ];
 
 export const TRACKS = [
-  { id: 'math', name: 'Bana 1 · Sifferslingan', info: 'Räkna plus och minus – sten för sten mot Grodan.', levels: LEVELS },
-  { id: 'match', name: 'Bana 2 · Symbolstigen', info: 'Hitta den sten som har samma symbol som Kotten visar.', levels: MATCH_LEVELS },
-  { id: 'pattern', name: 'Bana 3 · Mönsterleden', info: 'Se mönstret och välj det som kommer härnäst.', levels: PATTERN_LEVELS },
+  { id: 'math', name: 'Sifferslingan', info: 'Plus och minus', levels: LEVELS },
+  { id: 'match', name: 'Symbolstigen', info: 'Hitta samma', levels: MATCH_LEVELS },
+  { id: 'pattern', name: 'Mönsterleden', info: 'Fortsätt mönstret', levels: PATTERN_LEVELS },
+  { id: 'count', name: 'Antalsstigen', info: 'Samma antal', levels: COUNT_LEVELS },
 ];
 
 export const GOAL = 10;
@@ -101,6 +103,7 @@ function makeMatchTask(level, previous) {
 export function makeTask(level, heat, previous) {
   if (level.track === 'match') return makeMatchTask(level, previous);
   if (level.track === 'pattern') return makePatternTask(level, heat, previous);
+  if (level.track === 'count') return makeCountTask(level, heat, previous);
 
   let task;
   let guard = 0;
@@ -114,6 +117,7 @@ export function makeTask(level, heat, previous) {
 
 export function taskSpeech(task) {
   if (task.kind === 'pattern') return patternSpeech(task);
+  if (task.kind === 'count') return countSpeech(task);
   if (task.kind === 'match') {
     return `Hitta den sten som är likadan som ${task.target.name}.`;
   }
@@ -123,6 +127,7 @@ export function taskSpeech(task) {
 
 export function hintFor(task, tries) {
   if (task.kind === 'pattern') return patternHint(task, tries);
+  if (task.kind === 'count') return countHint(task, tries);
   if (task.kind === 'match') {
     if (tries >= 3) return `Ledtråd: leta efter ${task.target.name} i samma färg.`;
     return 'Nästan! Titta på formen och färgen.';
@@ -142,7 +147,7 @@ export const praise = () => pick(PRAISE);
 
 // --- Sparande i webbläsaren (stjärnor per nivå) ---
 const KEY = 'kottens-skogshopp';
-const DEFAULTS = { stars: { 1: 0, 2: 0, 3: 0, m1: 0, m2: 0, m3: 0, p1: 0, p2: 0, p3: 0 }, sound: true, treasures: [] };
+const DEFAULTS = { stars: { 1: 0, 2: 0, 3: 0, m1: 0, m2: 0, m3: 0, p1: 0, p2: 0, p3: 0, a1: 0, a2: 0, a3: 0 }, sound: true, treasures: [] };
 
 export function loadSave() {
   try {
