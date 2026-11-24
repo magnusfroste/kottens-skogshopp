@@ -27,50 +27,48 @@ function shuffle(list) {
   return a;
 }
 
-// Fyra nya stenar stiger upp ur vattnet, alltid en bit framför Kotten och en bit
-// från Grodan. De väljs bland platser i bäcken med så stort avstånd att de aldrig
-// hamnar på samma ställe eller ovanpå varandra.
-function makeSpots(from, to, wide) {
-  const dx = to.x - from.x;
-  const dy = to.y - from.y;
-  const d = Math.hypot(dx, dy) || 1;
-  const ux = dx / d;
-  const uy = dy / d;
-  const vx = -uy;
-  const vy = ux;
+// Dammen är en rundad "blob" mitt i scenen. Stenarna får bara stiga upp inom den
+// ellips som ligger säkert innanför vattnet, så ingen sten hamnar på gräset.
+const POND = {
+  wide: { cx: 54, cy: 61, a: 30, b: 26, floor: 13 },
+  tall: { cx: 54, cy: 56, a: 29.5, b: 26, floor: 16 },
+};
 
-  const pool = [];
-  for (let x = 18; x <= 84; x += 4) {
-    for (let y = 32; y <= 85; y += 4) {
-      const ahead = (x - from.x) * ux + (y - from.y) * uy;
-      const side = Math.abs((x - from.x) * vx + (y - from.y) * vy);
-      if (
-        Math.hypot(x - to.x, y - to.y) >= 30 &&
-        ahead >= -4 &&
-        Math.hypot(x - from.x, y - from.y) >= 12 &&
-        side <= 45
-      ) {
-        pool.push({ x, y });
-      }
+// Fyra nya stenar stiger upp ur vattnet – alltid närmare Grodan än Kotten själv,
+// så att varje hopp bär honom framåt mot kompisen. Stenarna sprids ut så att de
+// inte ligger ovanpå varandra och inte heller under Kotten.
+function makeSpots(from, to, wide) {
+  const pond = wide ? POND.wide : POND.tall;
+  const stay = Math.hypot(from.x - to.x, from.y - to.y);
+  const target = Math.max(pond.floor, stay * 0.8);
+
+  const ahead = [];
+  const behind = [];
+  for (let x = 16; x <= 86; x += 2) {
+    for (let y = 26; y <= 87; y += 2) {
+      const ex = (x - pond.cx) / pond.a;
+      const ey = (y - pond.cy) / pond.b;
+      if (ex * ex + ey * ey > 1) continue;
+      const toFriend = Math.hypot(x - to.x, y - to.y);
+      const toKotten = Math.hypot(x - from.x, y - from.y);
+      if (toFriend < pond.floor || toKotten < 13) continue;
+      (toFriend <= stay ? ahead : behind).push({ x, y, toFriend });
     }
   }
 
-  const shuffled = shuffle(pool);
+  ahead.sort((p, q) => Math.abs(p.toFriend - target) - Math.abs(q.toFriend - target));
+  const first = shuffle(ahead.slice(0, 16));
+  const order = [...first, ...ahead.slice(16), ...behind];
+
   const gx = wide ? 11 : 18;
   const gy = wide ? 8 : 10;
   const out = [];
-  for (const k of [1, 0.92, 0.8]) {
-    for (const p of shuffled) {
-      if (out.includes(p)) continue;
-      if (out.every((q) => Math.abs(p.x - q.x) >= gx * k || Math.abs(p.y - q.y) >= gy * k)) {
-        out.push(p);
-        if (out.length === 4) return out;
-      }
+  for (const k of [1, 0.9, 0.8]) {
+    for (const p of order) {
+      if (out.some((q) => Math.abs(p.x - q.x) < gx * k && Math.abs(p.y - q.y) < gy * k)) continue;
+      out.push({ x: p.x, y: p.y });
+      if (out.length === 4) return out;
     }
-  }
-  for (const p of shuffled) {
-    if (!out.includes(p)) out.push(p);
-    if (out.length === 4) break;
   }
   return out;
 }
@@ -181,7 +179,7 @@ export default function App() {
   const [streak, setStreak] = useState(0);
   const [tries, setTries] = useState(0);
   const [pos, setPos] = useState(START.wide);
-  const [trail, setTrail] = useState([]);
+  const [perch, setPerch] = useState(null);
   const [mood, setMood] = useState('glad');
   const [hopping, setHopping] = useState(false);
   const [feedback, setFeedback] = useState(null);
@@ -207,7 +205,7 @@ export default function App() {
     if (screen === 'play' && !locked) {
       setPos(START[shape]);
       setSpots(makeSpots(START[shape], FRIEND[shape], wide));
-      setTrail([]);
+      setPerch(null);
     }
   }, [wide]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -224,7 +222,7 @@ export default function App() {
       setStreak(0);
       setTries(0);
       setPos(start);
-      setTrail([]);
+      setPerch(null);
       setMood('glad');
       setFeedback(null);
       setStoneState({});
@@ -257,7 +255,7 @@ export default function App() {
       setMood('hopp');
       setHopping(true);
       setPos(landing);
-      setTrail((t) => [...t, { x: landing.x, y: landing.y, value }].slice(-6));
+      setPerch(landing);
       setFeedback({ kind: 'ok', text: praise() });
       tone([[660, 0.12], [880, 0.2]], save.sound);
 
@@ -385,12 +383,11 @@ export default function App() {
               </svg>
             </div>
 
-            {trail.map((s, i) => (
-              <div key={`${i}-${s.x}-${s.y}`} className="trail-stone" style={{ left: `${s.x}%`, top: `${s.y}%` }} aria-hidden="true">
+            {perch && (
+              <div className="perch-stone" style={{ left: `${perch.x}%`, top: `${perch.y}%` }} aria-hidden="true">
                 <StoneShape />
-                <span className="trail-number">{s.value}</span>
               </div>
-            ))}
+            )}
 
             <div className="friend" style={{ left: `${FRIEND[shape].x}%`, top: `${FRIEND[shape].y}%` }}>
               <span className="friend-glow" aria-hidden="true" />

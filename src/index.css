@@ -343,23 +343,21 @@ button:focus-visible {
   to { transform: translateY(-7%); }
 }
 
-/* Spår av stenar som Kotten redan hoppat på. */
-.trail-stone {
+/* Stenen Kotten står på just nu – den enda som ligger kvar bakom honom. */
+.perch-stone {
   position: absolute;
-  transform: translate(-50%, -50%) scale(0.7);
-  width: clamp(56px, 13vmin, 108px);
+  transform: translate(-50%, -50%);
+  width: clamp(60px, 14vmin, 118px);
   display: grid;
   place-items: center;
-  opacity: 0.7;
+  opacity: 0.9;
   z-index: 1;
+  animation: perch-in 0.45s ease-out both;
 }
-.trail-stone .stone-svg { width: 100%; height: auto; display: block; }
-.trail-number {
-  position: absolute;
-  font-size: clamp(1.1rem, 3.8vmin, 1.8rem);
-  font-weight: 700;
-  color: var(--ink-soft);
-  font-variant-numeric: tabular-nums;
+.perch-stone .stone-svg { width: 100%; height: auto; display: block; }
+@keyframes perch-in {
+  from { opacity: 0; scale: 0.8; }
+  to { opacity: 0.9; scale: 1; }
 }
 
 /* --- Stenar --- */
