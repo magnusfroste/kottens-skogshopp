@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Kotten from './Kotten.jsx';
 import Grodan from './Grodan.jsx';
+import SymbolIcon from './symbols.jsx';
 import {
-  LEVELS,
+  TRACKS,
   GOAL,
   makeTask,
   taskSpeech,
@@ -147,18 +148,18 @@ function StoneShape() {
   );
 }
 
-function Stone({ value, state, onPick, slot, index }) {
+function Stone({ label, state, onPick, slot, index, children }) {
   return (
     <button
       type="button"
       className={`stone ${state || ''}`}
       style={{ left: `${slot.x}%`, top: `${slot.y}%`, '--delay': `${index * 80}ms` }}
-      onClick={() => onPick(value, index)}
-      aria-label={`Sten med talet ${value}`}
+      onClick={() => onPick(index)}
+      aria-label={label}
     >
       <span className="stone-inner">
         <StoneShape />
-        <span className="stone-number">{value}</span>
+        {children}
         {state === 'right' && <span className="stone-mark ok" aria-hidden="true">✓</span>}
         {state === 'wrong' && <span className="stone-mark no" aria-hidden="true">✗</span>}
       </span>
@@ -171,7 +172,7 @@ export default function App() {
   const shape = wide ? 'wide' : 'tall';
   const [save, setSave] = useState(loadSave);
   const [screen, setScreen] = useState('start');
-  const [level, setLevel] = useState(LEVELS[0]);
+  const [level, setLevel] = useState(TRACKS[0].levels[0]);
   const [task, setTask] = useState(null);
   const [spots, setSpots] = useState([]);
   const [progress, setProgress] = useState(0);
@@ -245,10 +246,13 @@ export default function App() {
 
   const toggleSound = () => setSave((s) => ({ ...s, sound: !s.sound }));
 
-  const onPick = (value, index) => {
+  const onPick = (index) => {
     if (locked || !task || screen !== 'play') return;
 
-    if (value === task.answer) {
+    const chosen = task.options[index];
+    const isRight = task.kind === 'match' ? Boolean(chosen?.correct) : chosen === task.answer;
+
+    if (isRight) {
       const landing = spots[index] || START[shape];
       setLocked(true);
       setStoneState({ [index]: 'right' });
@@ -302,7 +306,8 @@ export default function App() {
   };
 
   const readTask = () => task && speak(taskSpeech(task));
-  const how = 'Kotten ska över bäcken till sin bästa kompis Grodan. Tryck på stenen med rätt svar, så hoppar Kotten dit. Tio rätt, sedan är han framme!';
+  const how =
+    'Kotten ska över bäcken till sin bästa kompis Grodan. Välj bana: räkna siffror, eller leta efter samma symbol. Tryck på rätt sten, så hoppar Kotten dit. Tio rätt, sedan är han framme!';
 
   return (
     <div className="game">
@@ -328,16 +333,31 @@ export default function App() {
             </button>
           </p>
 
-          <div className="levels">
-            {LEVELS.map((l) => (
-              <button key={l.id} type="button" className="level-card" onClick={() => startLevel(l)}>
-                <span className="level-name">{l.name}</span>
-                <span className="level-info">{l.info}</span>
-                <span className="level-stars" aria-label={`${save.stars[l.id] || 0} stjärnor`}>
-                  <Star />
-                  <span>{save.stars[l.id] || 0}</span>
-                </span>
-              </button>
+          <div className="tracks">
+            {TRACKS.map((track) => (
+              <section key={track.id} className={`track ${track.id}`}>
+                <header className="track-head">
+                  <span className="track-badge" aria-hidden="true">
+                    {track.id === 'match' ? <SymbolIcon id="fjarl" color="#9b6bc4" /> : <span className="track-number">1+1</span>}
+                  </span>
+                  <div>
+                    <h2 className="track-name">{track.name}</h2>
+                    <p className="track-info">{track.info}</p>
+                  </div>
+                </header>
+                <div className="levels">
+                  {track.levels.map((l) => (
+                    <button key={l.id} type="button" className="level-card" onClick={() => startLevel(l)}>
+                      <span className="level-name">{l.name}</span>
+                      <span className="level-info">{l.info}</span>
+                      <span className="level-stars" aria-label={`${save.stars[l.id] || 0} stjärnor`}>
+                        <Star />
+                        <span>{save.stars[l.id] || 0}</span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
         </main>
@@ -358,9 +378,18 @@ export default function App() {
           </header>
 
           <section className="task-row" aria-live="polite">
-            <p className="task">
-              {task.a} {task.op} {task.b} <span className="task-eq">= ?</span>
-            </p>
+            {task.kind === 'match' ? (
+              <div className="match-task">
+                <span className="match-symbol" aria-hidden="true">
+                  <SymbolIcon id={task.target.symbol} color={task.target.color} />
+                </span>
+                <p className="task match-question">Hitta den som är likadan!</p>
+              </div>
+            ) : (
+              <p className="task">
+                {task.a} {task.op} {task.b} <span className="task-eq">= ?</span>
+              </p>
+            )}
             <button type="button" className="speak-btn big" onClick={readTask} aria-label="Läs upp uppgiften">
               <SpeakerIcon />
             </button>
@@ -394,15 +423,21 @@ export default function App() {
               <Grodan />
             </div>
 
-            {task.options.map((value, i) => (
+            {task.options.map((option, i) => (
               <Stone
                 key={`${progress}-${i}`}
-                value={value}
                 index={i}
                 slot={spots[i] || START[shape]}
                 state={stoneState[i]}
                 onPick={onPick}
-              />
+                label={task.kind === 'match' ? `Sten med ${option.name}` : `Sten med talet ${option}`}
+              >
+                {task.kind === 'match' ? (
+                  <SymbolIcon id={option.symbol} color={option.color} mirror={option.mirror} className="stone-symbol" />
+                ) : (
+                  <span className="stone-number">{option}</span>
+                )}
+              </Stone>
             ))}
 
             <div className={`kotten ${hopping ? 'hopping' : ''} ${mood === 'fel' ? 'shaking' : ''}`} style={{ left: `${pos.x}%`, top: `${pos.y}%` }}>
@@ -417,6 +452,8 @@ export default function App() {
                 <>
                   <span className="mark" aria-hidden="true">{feedback.kind === 'ok' ? '✓' : '✗'}</span> {feedback.text}
                 </>
+              ) : task.kind === 'match' ? (
+                'Var är den likadana?'
               ) : (
                 'Var är rätt svar?'
               )}
@@ -447,7 +484,7 @@ export default function App() {
           </p>
           <div className="win-buttons">
             <button type="button" className="big-btn" onClick={() => startLevel(level)}>Spela igen</button>
-            <button type="button" className="big-btn alt" onClick={goHome}>Välj nivå</button>
+            <button type="button" className="big-btn alt" onClick={goHome}>Byt bana</button>
           </div>
           <button type="button" className="speak-btn" onClick={() => speak('Du klarade det! Kotten är framme hos sin bästa kompis Grodan. Du fick en stjärna!')} aria-label="Läs upp">
             <SpeakerIcon />

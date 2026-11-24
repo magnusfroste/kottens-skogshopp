@@ -1,9 +1,34 @@
 // Spelmotor för Kottens skogshopp: nivåer, uppgifter, ljud och sparande.
 
 export const LEVELS = [
-  { id: 1, name: 'Plus till 10', info: 'Addition upp till 10', op: '+', max: 10 },
-  { id: 2, name: 'Plus till 20', info: 'Addition upp till 20', op: '+', max: 20 },
-  { id: 3, name: 'Minus till 10', info: 'Subtraktion upp till 10', op: '−', max: 10 },
+  { id: 1, track: 'math', name: 'Plus till 10', info: 'Addition upp till 10', op: '+', max: 10 },
+  { id: 2, track: 'math', name: 'Plus till 20', info: 'Addition upp till 20', op: '+', max: 20 },
+  { id: 3, track: 'math', name: 'Minus till 10', info: 'Subtraktion upp till 10', op: '−', max: 10 },
+];
+
+// Skogens symboler – används av symbolbanan (likhetsträning).
+export const SYMBOLS = [
+  { id: 'lov', def: 'lövet', chiral: true },
+  { id: 'fjad', def: 'fjädern', chiral: true },
+  { id: 'fjarl', def: 'fjärilen', chiral: true },
+  { id: 'blom', def: 'blomman', chiral: false },
+  { id: 'svamp', def: 'svampen', chiral: false },
+  { id: 'ollon', def: 'ekollonet', chiral: false },
+  { id: 'bar', def: 'blåbäret', chiral: false },
+  { id: 'stjarna', def: 'stjärnan', chiral: false },
+];
+
+export const MATCH_COLORS = ['#e07a5f', '#6aa05e', '#4f86c6', '#e3b341', '#9b6bc4', '#d95f8a'];
+
+export const MATCH_LEVELS = [
+  { id: 'm1', track: 'match', heat: 0, name: 'Likadana', info: 'Hitta samma symbol' },
+  { id: 'm2', track: 'match', heat: 1, name: 'Samma färg', info: 'Form och färg ska stämma' },
+  { id: 'm3', track: 'match', heat: 2, name: 'Spegelvänd', info: 'Leta noga – en är spegelvänd' },
+];
+
+export const TRACKS = [
+  { id: 'math', name: 'Bana 1 · Sifferslingan', info: 'Räkna plus och minus – sten för sten mot Grodan.', levels: LEVELS },
+  { id: 'match', name: 'Bana 2 · Symbolstigen', info: 'Hitta den sten som har samma symbol som Kotten visar.', levels: MATCH_LEVELS },
 ];
 
 export const GOAL = 10;
@@ -45,23 +70,80 @@ function makeOptions(answer, level) {
   return shuffle([...set]);
 }
 
+// Symbolbanan: barnet ska hitta stenen som är likadan som den Kotten visar.
+// Några lockar med samma form men annan färg, och på svåraste nivån en
+// spegelvänd kopia – som alltså inte är likadan.
+function makeMatchTask(level, previous) {
+  const heat = level.heat || 0;
+  let symbol;
+  let color;
+  let guard = 0;
+  do {
+    symbol = pick(SYMBOLS);
+    color = pick(MATCH_COLORS);
+    guard++;
+  } while (
+    previous &&
+    previous.kind === 'match' &&
+    previous.target.symbol === symbol.id &&
+    previous.target.color === color &&
+    guard < 20
+  );
+
+  const target = { symbol: symbol.id, name: symbol.def, color, mirror: false, correct: true };
+  const options = [target];
+  const seen = new Set([`${symbol.id}|${color}|0`]);
+
+  const add = (option) => {
+    const key = `${option.symbol}|${option.color}|${option.mirror ? 1 : 0}`;
+    if (seen.has(key) || options.length >= 4) return;
+    seen.add(key);
+    options.push(option);
+  };
+
+  if (heat >= 2 && symbol.chiral) {
+    add({ symbol: symbol.id, name: symbol.def, color, mirror: true });
+  }
+  if (heat >= 1) {
+    add({ symbol: symbol.id, name: symbol.def, color: pick(MATCH_COLORS.filter((c) => c !== color)), mirror: false });
+  }
+  let fill = 0;
+  while (options.length < 4 && fill < 80) {
+    fill++;
+    const other = pick(SYMBOLS);
+    if (other.id === symbol.id) continue;
+    add({ symbol: other.id, name: other.def, color: pick(MATCH_COLORS), mirror: false });
+  }
+
+  return { kind: 'match', level: level.id, target, options: shuffle(options), text: `lika som ${symbol.def}` };
+}
+
 export function makeTask(level, heat, previous) {
+  if (level.track === 'match') return makeMatchTask(level, previous);
+
   let task;
   let guard = 0;
   do {
     const { a, b, answer } = makeNumbers(level, heat);
-    task = { a, b, op: level.op, answer, options: makeOptions(answer, level), text: `${a} ${level.op} ${b}` };
+    task = { kind: 'math', a, b, op: level.op, answer, options: makeOptions(answer, level), text: `${a} ${level.op} ${b}` };
     guard++;
-  } while (previous && task.text === previous.text && guard < 20);
+  } while (previous && previous.kind === 'math' && task.text === previous.text && guard < 20);
   return task;
 }
 
 export function taskSpeech(task) {
+  if (task.kind === 'match') {
+    return `Hitta den sten som är likadan som ${task.target.name}.`;
+  }
   const word = task.op === '+' ? 'plus' : 'minus';
   return `${task.a} ${word} ${task.b}. Vad blir det?`;
 }
 
 export function hintFor(task, tries) {
+  if (task.kind === 'match') {
+    if (tries >= 3) return `Ledtråd: leta efter ${task.target.name} i samma färg.`;
+    return 'Nästan! Titta på formen och färgen.';
+  }
   if (tries >= 3) {
     return task.op === '+'
       ? `Ledtråd: svaret är större än ${task.a}.`
@@ -77,7 +159,7 @@ export const praise = () => pick(PRAISE);
 
 // --- Sparande i webbläsaren (stjärnor per nivå) ---
 const KEY = 'kottens-skogshopp';
-const DEFAULTS = { stars: { 1: 0, 2: 0, 3: 0 }, sound: true };
+const DEFAULTS = { stars: { 1: 0, 2: 0, 3: 0, m1: 0, m2: 0, m3: 0 }, sound: true };
 
 export function loadSave() {
   try {
