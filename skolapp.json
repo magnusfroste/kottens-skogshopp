@@ -1,7 +1,7 @@
 {
-  "description": "Kotten hoppar på stenar som stiger upp ur bäcken, fram till sin bästa kompis Grodan. Tryck på stenen med rätt svar. Tränar addition och subtraktion med huvudräkning i tre nivåer, med uppläsning och stjärnor.",
+  "description": "Kotten hoppar på stenar över bäcken till sin bästa kompis Grodan. Tre banor: huvudräkning med addition och subtraktion, hitta samma symbol och fortsätt mönstret. Uppläsning på svenska, stjärnor och en skogsskatt att samla på.",
   "subject": "matte",
   "age": "fk-2",
   "app_type": "spel",
-  "curriculum": ["MA.1-3.1.1", "MA.1-3.1.6", "MA.1-3.1.7"]
+  "curriculum": ["MA.1-3.1.1", "MA.1-3.1.6", "MA.1-3.2.3"]
 }

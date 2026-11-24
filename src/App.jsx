@@ -2,6 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Kotten from './Kotten.jsx';
 import Grodan from './Grodan.jsx';
 import SymbolIcon from './symbols.jsx';
+import TaskRow from './TaskRow.jsx';
+import Treasures from './Treasures.jsx';
+import { newTreasure } from './forest.js';
+import { makeSpots } from './spots.js';
 import {
   TRACKS,
   GOAL,
@@ -18,70 +22,6 @@ import {
 // Kotten börjar på vänstra stranden och ska över bäcken till Grodan.
 const START = { wide: { x: 9, y: 66 }, tall: { x: 8, y: 88 } };
 const FRIEND = { wide: { x: 91, y: 46 }, tall: { x: 52, y: 14 } };
-
-function shuffle(list) {
-  const a = list.slice();
-  for (let i = a.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-// Dammen är en rundad "blob" mitt i scenen. Stenarna får bara stiga upp inom den
-// ellips som ligger säkert innanför vattnet, så ingen sten hamnar på gräset.
-const POND = {
-  wide: { cx: 54, cy: 61, a: 30, b: 26, floor: 13 },
-  tall: { cx: 54, cy: 56, a: 29.5, b: 26, floor: 16 },
-};
-
-// Fyra nya stenar stiger upp ur vattnet – alltid närmare Grodan än Kotten själv,
-// så att varje hopp bär honom framåt mot kompisen. Stenarna sprids ut så att de
-// inte ligger ovanpå varandra och inte heller under Kotten.
-// Storleken på en sten i pixlar, samma formel som i CSS: clamp(60px, 14vmin, 118px).
-function stoneSize() {
-  const vmin = Math.min(window.innerWidth || 800, window.innerHeight || 600);
-  return Math.min(118, Math.max(60, vmin * 0.14));
-}
-
-function makeSpots(from, to, wide, box = { w: 0, h: 0 }) {
-  const pond = wide ? POND.wide : POND.tall;
-  const stay = Math.hypot(from.x - to.x, from.y - to.y);
-  const target = Math.max(pond.floor, stay * 0.8);
-
-  const ahead = [];
-  const behind = [];
-  for (let x = 16; x <= 86; x += 2) {
-    for (let y = 26; y <= 87; y += 2) {
-      const ex = (x - pond.cx) / pond.a;
-      const ey = (y - pond.cy) / pond.b;
-      if (ex * ex + ey * ey > 1) continue;
-      const toFriend = Math.hypot(x - to.x, y - to.y);
-      const toKotten = Math.hypot(x - from.x, y - from.y);
-      if (toFriend < pond.floor || toKotten < 13) continue;
-      (toFriend <= stay ? ahead : behind).push({ x, y, toFriend });
-    }
-  }
-
-  ahead.sort((p, q) => Math.abs(p.toFriend - target) - Math.abs(q.toFriend - target));
-  const first = shuffle(ahead.slice(0, 16));
-  const order = [...first, ...ahead.slice(16), ...behind];
-
-  // Stenarna får inte ligga ovanpå varandra. Avståndet räknas om från pixlar till
-  // procent, för en procent är olika många pixlar på bredden och höjden.
-  const want = stoneSize() * 1.2;
-  const gx = box.w ? Math.min(30, (want / box.w) * 100) : wide ? 14 : 20;
-  const gy = box.h ? Math.min(38, (want / box.h) * 100) : wide ? 22 : 14;
-  const out = [];
-  for (const k of [1, 0.9, 0.8]) {
-    for (const p of order) {
-      if (out.some((q) => Math.abs(p.x - q.x) < gx * k && Math.abs(p.y - q.y) < gy * k)) continue;
-      out.push({ x: p.x, y: p.y });
-      if (out.length === 4) return out;
-    }
-  }
-  return out;
-}
 
 function useWide() {
   const query = '(min-aspect-ratio: 1/1)';
@@ -193,6 +133,7 @@ export default function App() {
   const [mood, setMood] = useState('glad');
   const [hopping, setHopping] = useState(false);
   const [feedback, setFeedback] = useState(null);
+  const [gift, setGift] = useState(null);
   const [stoneState, setStoneState] = useState({});
   const [locked, setLocked] = useState(false);
   const timers = useRef([]);
@@ -255,6 +196,7 @@ export default function App() {
       setPerch(null);
       setMood('glad');
       setFeedback(null);
+      setGift(null);
       setStoneState({});
       setLocked(false);
       setHopping(false);
@@ -279,7 +221,7 @@ export default function App() {
     if (locked || !task || screen !== 'play') return;
 
     const chosen = task.options[index];
-    const isRight = task.kind === 'match' ? Boolean(chosen?.correct) : chosen === task.answer;
+    const isRight = task.kind === 'math' ? chosen === task.answer : Boolean(chosen?.correct);
 
     if (isRight) {
       const landing = spots[index] || START[shape];
@@ -289,11 +231,12 @@ export default function App() {
       setHopping(true);
       setPos(landing);
       setPerch(landing);
-      setFeedback({ kind: 'ok', text: praise() });
-      tone([[660, 0.12], [880, 0.2]], save.sound);
-
       const next = progress + 1;
       const newStreak = tries === 0 ? streak + 1 : 0;
+      // Tre rätt i rad utan att gissa: Kotten jublar lite extra.
+      const cheer = newStreak > 0 && newStreak % 3 === 0;
+      setFeedback({ kind: 'ok', text: cheer ? `${newStreak} i rad! Snyggt!` : praise() });
+      tone(cheer ? [[660, 0.1], [880, 0.1], [1047, 0.22]] : [[660, 0.12], [880, 0.2]], save.sound);
       const newHeat = newStreak >= 3 ? Math.min(2, heat + 1) : heat;
 
       later(() => {
@@ -303,7 +246,13 @@ export default function App() {
           setMood('stjarna');
           setFeedback({ kind: 'ok', text: 'Äntligen framme! Hej Grodan!' });
           tone([[523, 0.14], [659, 0.14], [784, 0.14], [1047, 0.3]], save.sound);
-          setSave((s) => ({ ...s, stars: { ...s.stars, [level.id]: (s.stars[level.id] || 0) + 1 } }));
+          const found = newTreasure();
+          setGift(found);
+          setSave((s) => ({
+            ...s,
+            stars: { ...s.stars, [level.id]: (s.stars[level.id] || 0) + 1 },
+            treasures: [...(s.treasures || []), found].slice(-40),
+          }));
           later(() => setScreen('win'), 1000);
         } else {
           setProgress(next);
@@ -336,7 +285,7 @@ export default function App() {
 
   const readTask = () => task && speak(taskSpeech(task));
   const how =
-    'Kotten ska över bäcken till sin bästa kompis Grodan. Välj bana: räkna siffror, eller leta efter samma symbol. Tryck på rätt sten, så hoppar Kotten dit. Tio rätt, sedan är han framme!';
+    'Kotten ska över bäcken till sin bästa kompis Grodan. Välj bana: räkna siffror, hitta samma symbol eller fortsätt mönstret. Tryck på rätt sten, så hoppar Kotten dit. Tio rätt, sedan är han framme och du får en skogsskatt!';
 
   return (
     <div className="game">
@@ -367,7 +316,17 @@ export default function App() {
               <section key={track.id} className={`track ${track.id}`}>
                 <header className="track-head">
                   <span className="track-badge" aria-hidden="true">
-                    {track.id === 'match' ? <SymbolIcon id="fjarl" color="#9b6bc4" /> : <span className="track-number">1+1</span>}
+                    {track.id === 'match' ? (
+                      <SymbolIcon id="fjarl" color="#9b6bc4" />
+                    ) : track.id === 'pattern' ? (
+                      <span className="track-pattern">
+                        <SymbolIcon id="lov" color="#6aa05e" />
+                        <SymbolIcon id="blom" color="#e3b341" />
+                        <SymbolIcon id="lov" color="#6aa05e" />
+                      </span>
+                    ) : (
+                      <span className="track-number">1+1</span>
+                    )}
                   </span>
                   <div>
                     <h2 className="track-name">{track.name}</h2>
@@ -389,6 +348,11 @@ export default function App() {
               </section>
             ))}
           </div>
+
+          <Treasures
+            items={save.treasures}
+            onRead={() => speak(`Du har samlat ${save.treasures.length} skatter i skogen.`)}
+          />
         </main>
       )}
 
@@ -406,23 +370,7 @@ export default function App() {
             </button>
           </header>
 
-          <section className="task-row" aria-live="polite">
-            {task.kind === 'match' ? (
-              <div className="match-task">
-                <span className="match-symbol" aria-hidden="true">
-                  <SymbolIcon id={task.target.symbol} color={task.target.color} />
-                </span>
-                <p className="task match-question">Hitta den som är likadan!</p>
-              </div>
-            ) : (
-              <p className="task">
-                {task.a} {task.op} {task.b} <span className="task-eq">= ?</span>
-              </p>
-            )}
-            <button type="button" className="speak-btn big" onClick={readTask} aria-label="Läs upp uppgiften">
-              <SpeakerIcon />
-            </button>
-          </section>
+          <TaskRow task={task} onRead={readTask} />
 
           <section ref={sceneRef} className={`scene ${shape}`} aria-label="Bäcken med stenar och Grodan på andra sidan">
             <div className="sun" aria-hidden="true" />
@@ -447,7 +395,10 @@ export default function App() {
               </div>
             )}
 
-            <div className="friend" style={{ left: `${FRIEND[shape].x}%`, top: `${FRIEND[shape].y}%` }}>
+            <div
+              className={`friend ${progress >= GOAL - 3 ? 'near' : ''}`}
+              style={{ left: `${FRIEND[shape].x}%`, top: `${FRIEND[shape].y}%` }}
+            >
               <span className="friend-glow" aria-hidden="true" />
               <Grodan />
             </div>
@@ -459,9 +410,9 @@ export default function App() {
                 slot={spots[i] || START[shape]}
                 state={stoneState[i]}
                 onPick={onPick}
-                label={task.kind === 'match' ? `Sten med ${option.name}` : `Sten med talet ${option}`}
+                label={task.kind === 'math' ? `Sten med talet ${option}` : `Sten med ${option.name}`}
               >
-                {task.kind === 'match' ? (
+                {task.kind !== 'math' ? (
                   <SymbolIcon id={option.symbol} color={option.color} mirror={option.mirror} className="stone-symbol" />
                 ) : (
                   <span className="stone-number">{option}</span>
@@ -481,6 +432,8 @@ export default function App() {
                 <>
                   <span className="mark" aria-hidden="true">{feedback.kind === 'ok' ? '✓' : '✗'}</span> {feedback.text}
                 </>
+              ) : task.kind === 'pattern' ? (
+                'Vad kommer härnäst?'
               ) : task.kind === 'match' ? (
                 'Var är den likadana?'
               ) : (
@@ -508,6 +461,14 @@ export default function App() {
           </div>
           <h2>Du klarade det!</h2>
           <p>Kotten är framme hos sin bästa kompis Grodan. Du fick en stjärna!</p>
+          {gift && (
+            <p className="win-gift">
+              <span className="gift-symbol" aria-hidden="true">
+                <SymbolIcon id={gift.symbol} color={gift.color} />
+              </span>
+              Du hittade {gift.name} till skogsskatten!
+            </p>
+          )}
           <p className="win-stars">
             <Star /> Stjärnor i {level.name}: <strong>{save.stars[level.id] || 0}</strong>
           </p>
@@ -515,7 +476,7 @@ export default function App() {
             <button type="button" className="big-btn" onClick={() => startLevel(level)}>Spela igen</button>
             <button type="button" className="big-btn alt" onClick={goHome}>Byt bana</button>
           </div>
-          <button type="button" className="speak-btn" onClick={() => speak('Du klarade det! Kotten är framme hos sin bästa kompis Grodan. Du fick en stjärna!')} aria-label="Läs upp">
+          <button type="button" className="speak-btn" onClick={() => speak(`Du klarade det! Kotten är framme hos Grodan. Du fick en stjärna${gift ? ` och hittade ${gift.name} till skogsskatten` : ''}!`)} aria-label="Läs upp">
             <SpeakerIcon />
           </button>
         </main>

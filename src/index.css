@@ -197,9 +197,19 @@ button:focus-visible {
   .track-head { width: 30%; }
   .track .level-card { padding: 6px 4px; }
   .track .level-stars { font-size: 0.85rem; }
+  .treasures { padding: 4px 8px; }
+  .treasures-empty { display: none; }
+  .treasure { width: 24px; }
+  .win { gap: 4px; }
+  .win h2 { font-size: 1.3rem; }
+  .win-kotten { transform: scale(0.72); margin: -20px 0; }
+  .win p { font-size: 0.9rem; }
+  .win-gift { font-size: 0.85rem; gap: 6px; }
+  .gift-symbol { width: 30px; }
+  .win-stars { font-size: 0.95rem; }
 }
 
-/* Två banor på startsidan: siffror och symboler. */
+/* Tre banor på startsidan: siffror, symboler och mönster. */
 .tracks {
   flex: 1;
   min-height: 0;
@@ -234,6 +244,8 @@ button:focus-visible {
 .track-badge { position: relative; }
 /* Ett SVG i en gridcell har ingen bredd att räkna procent mot – ge den en yta i stället. */
 .track-badge .symbol-svg { position: absolute; inset: 12%; width: auto; height: auto; }
+.track-pattern { position: absolute; inset: 14% 8%; display: flex; align-items: center; gap: 2px; }
+.track-badge .track-pattern .symbol-svg { position: static; inset: auto; width: 32%; height: auto; }
 .track-number { font-weight: 800; font-size: clamp(0.9rem, 2vmin, 1.15rem); color: var(--ink-soft); }
 .track-name { margin: 0; font-size: clamp(1rem, 2.4vmin, 1.35rem); font-weight: 800; }
 .track-info { margin: 0; font-size: clamp(0.8rem, 1.8vmin, 0.95rem); color: var(--ink-soft); }
@@ -337,6 +349,43 @@ button:focus-visible {
 }
 .match-symbol .symbol-svg { position: absolute; inset: 14%; width: auto; height: auto; }
 .match-question { font-size: clamp(1.2rem, 3.4vmin, 2rem); }
+
+/* Mönsterraden: symbolerna står i rad och en ruta är tom. */
+.pattern-task {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(8px, 1.6vmin, 16px);
+}
+.pattern-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(3px, 0.8vmin, 8px);
+  padding: clamp(4px, 1vmin, 9px) clamp(7px, 1.4vmin, 13px);
+  border-radius: 20px;
+  background: var(--card);
+  border: 3px solid var(--card-edge);
+  box-shadow: 0 3px 8px var(--shadow);
+}
+.pattern-item {
+  position: relative;
+  flex: none;
+  width: clamp(28px, 5.6vmin, 52px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  animation: pop 0.35s ease-out both;
+}
+.pattern-item .symbol-svg { position: absolute; inset: 5%; width: auto; height: auto; }
+.pattern-item.slot {
+  border: 3px dashed var(--card-edge);
+  border-radius: 12px;
+  font-size: clamp(1.1rem, 3vmin, 1.8rem);
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+.pattern-question { font-size: clamp(1.05rem, 2.8vmin, 1.6rem); }
 .task {
   margin: 0;
   font-size: clamp(2rem, 7vmin, 3.6rem);
@@ -651,3 +700,44 @@ button:focus-visible {
 .win-stars { display: flex; align-items: center; gap: 8px; font-weight: 600; }
 .win-stars strong { color: var(--ink); font-size: 1.2em; }
 .win-buttons { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.win-gift { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.gift-symbol { position: relative; flex: none; width: clamp(40px, 8vmin, 64px); aspect-ratio: 1; animation: pop 0.5s ease-out both; }
+.gift-symbol .symbol-svg { position: absolute; inset: 0; width: auto; height: auto; }
+
+/* Skogsskatten på startsidan – det barnet har samlat på sin egen enhet. */
+.treasures {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: clamp(6px, 1.4vmin, 12px);
+  border-radius: 20px;
+  background: var(--card);
+  border: 3px solid var(--card-edge);
+}
+.treasures-head { display: flex; align-items: center; gap: 8px; }
+.treasures h2 { margin: 0; font-size: clamp(1rem, 2.4vmin, 1.3rem); }
+.treasures-count {
+  min-width: 1.9em;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  font-size: clamp(0.85rem, 2vmin, 1.05rem);
+}
+.treasures-empty { margin: 0; font-size: clamp(0.8rem, 1.9vmin, 1rem); color: var(--ink-soft); }
+.treasure-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.treasure { position: relative; width: clamp(26px, 5vmin, 42px); aspect-ratio: 1; }
+.treasure .symbol-svg { position: absolute; inset: 0; width: auto; height: auto; }
+.treasure.fresh { animation: pop 0.5s ease-out both; }
+.treasures .speak-btn.small { position: absolute; right: 8px; top: 8px; width: 34px; height: 34px; }
+
+/* Grodan vinkar när Kotten nästan är framme. */
+.friend.near .grodan-svg { animation: wave 1.8s ease-in-out infinite; }
+@keyframes wave {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
