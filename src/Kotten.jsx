@@ -1,93 +1,37 @@
-import { useId } from 'react';
-
-// Kotten: en glad liten kotte med stora ögon och korta ben, ritad som SVG.
+// Kotten: Skolappars kotte – glad liten kotte med stora ögon, ritad som SVG.
 // mood: 'glad' | 'hopp' | 'fel' | 'stjarna'
 export default function Kotten({ mood = 'glad', className = '' }) {
-  const id = useId().replace(/:/g, '');
-  const body = `kotte-body-${id}`;
-  const grad = `kotte-grad-${id}`;
   const happy = mood === 'hopp' || mood === 'stjarna';
 
-  const scales = [];
-  const rows = [
-    { y: 34, xs: [42, 60, 78] },
-    { y: 50, xs: [33, 51, 69, 87] },
-    { y: 66, xs: [30, 48, 66, 84] },
-    { y: 82, xs: [33, 51, 69, 87] },
-    { y: 98, xs: [42, 60, 78] },
-    { y: 112, xs: [51, 69] },
-  ];
-  for (const row of rows) {
-    for (const x of row.xs) {
-      scales.push(<circle key={`${x}-${row.y}`} cx={x} cy={row.y} r="11" />);
-    }
-  }
-
   return (
-    <svg viewBox="0 0 120 140" className={`kotten-svg mood-${mood} ${className}`} role="img" aria-label="Kotten, en glad liten kotte">
-      <defs>
-        <linearGradient id={grad} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#b07a4f" />
-          <stop offset="1" stopColor="#8a5a37" />
-        </linearGradient>
-        <clipPath id={body}>
-          <path d="M60 16 C86 16 100 44 100 72 C100 100 83 120 60 120 C37 120 20 100 20 72 C20 44 34 16 60 16 Z" />
-        </clipPath>
-      </defs>
-
-      {/* korta ben */}
-      <g className="kotten-legs">
-        <rect x="42" y="112" width="11" height="20" rx="5.5" fill="#7c4f31" />
-        <rect x="67" y="112" width="11" height="20" rx="5.5" fill="#7c4f31" />
-        <ellipse cx="47" cy="132" rx="9" ry="5" fill="#6b4227" />
-        <ellipse cx="73" cy="132" rx="9" ry="5" fill="#6b4227" />
-      </g>
-
-      {/* små armar */}
-      <g className="kotten-arms" fill="#8a5a37">
-        <ellipse className="arm arm-left" cx="20" cy="82" rx="9" ry="6" />
-        <ellipse className="arm arm-right" cx="100" cy="82" rx="9" ry="6" />
-      </g>
-
-      {/* kroppen med fjäll */}
-      <path d="M60 16 C86 16 100 44 100 72 C100 100 83 120 60 120 C37 120 20 100 20 72 C20 44 34 16 60 16 Z" fill={`url(#${grad})`} />
-      <g clipPath={`url(#${body})`} fill="#a9714b" stroke="#7c4f31" strokeWidth="2">
-        {scales}
-      </g>
-
-      {/* liten grön topp */}
-      <g className="kotten-sprout">
-        <path d="M60 18 C60 10 58 6 54 2" stroke="#5f8f4e" strokeWidth="4" fill="none" strokeLinecap="round" />
-        <ellipse cx="49" cy="4" rx="8" ry="4.5" fill="#7fb069" transform="rotate(-24 49 4)" />
-        <ellipse cx="63" cy="6" rx="7" ry="4" fill="#94c47d" transform="rotate(18 63 6)" />
-      </g>
+    <svg viewBox="0 0 64 64" className={`kotten-svg mood-${mood} ${className}`} role="img" aria-label="Kotten, en glad liten kotte">
+      {/* kroppen – samma kotte som på skolappar.com */}
+      <path d="M32 3 C43 10 56 24 56 39 C56 53 45 61 32 61 C19 61 8 53 8 39 C8 24 21 10 32 3 Z" fill="#9c6434" />
+      <path d="M19 22 Q25 31 32 22 Q39 31 45 22" fill="none" stroke="#6b3f1c" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
 
       {/* ansikte */}
       <g className="kotten-face">
+        <ellipse cx="32" cy="42" rx="19" ry="15" fill="#e6bb85" />
         {mood === 'stjarna' ? (
-          <g stroke="#3d2817" strokeWidth="4" fill="none" strokeLinecap="round">
-            <path d="M38 58 Q46 50 54 58" />
-            <path d="M66 58 Q74 50 82 58" />
+          <g stroke="#1c1408" strokeWidth="2.4" fill="none" strokeLinecap="round">
+            <path d="M20 41 Q23.5 37 27 41" />
+            <path d="M37 41 Q40.5 37 44 41" />
           </g>
         ) : (
           <g>
-            <circle cx="46" cy="58" r="12" fill="#fffdf7" />
-            <circle cx="74" cy="58" r="12" fill="#fffdf7" />
-            <circle cx={mood === 'fel' ? 44 : 47} cy="60" r="6" fill="#3d2817" />
-            <circle cx={mood === 'fel' ? 72 : 75} cy="60" r="6" fill="#3d2817" />
-            <circle cx="49" cy="57" r="2.2" fill="#fff" />
-            <circle cx="77" cy="57" r="2.2" fill="#fff" />
+            <ellipse cx="23.5" cy="41" rx="6.5" ry="7.5" fill="#fff" />
+            <ellipse cx="40.5" cy="41" rx="6.5" ry="7.5" fill="#fff" />
+            <ellipse cx={mood === 'fel' ? 22.7 : 23.5} cy="41" rx="3.6" ry="5.6" fill="#1c1408" />
+            <ellipse cx={mood === 'fel' ? 39.7 : 40.5} cy="41" rx="3.6" ry="5.6" fill="#1c1408" />
+            <circle cx="22" cy="38.5" r="1.7" fill="#fff" />
+            <circle cx="39" cy="38.5" r="1.7" fill="#fff" />
           </g>
         )}
-        <ellipse cx="33" cy="74" rx="7" ry="5" fill="#e8a087" opacity="0.55" />
-        <ellipse cx="87" cy="74" rx="7" ry="5" fill="#e8a087" opacity="0.55" />
         {mood === 'fel' ? (
-          <path d="M50 84 Q60 79 70 84" stroke="#3d2817" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <path d="M27 51 Q32 48 37 51" stroke="#1c1408" strokeWidth="2.2" fill="none" strokeLinecap="round" />
         ) : happy ? (
-          <path d="M46 78 Q60 96 74 78 Z" fill="#3d2817" />
-        ) : (
-          <path d="M48 78 Q60 90 72 78" stroke="#3d2817" strokeWidth="4" fill="none" strokeLinecap="round" />
-        )}
+          <path d="M27 49 Q32 55 37 49" stroke="#1c1408" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+        ) : null}
       </g>
     </svg>
   );

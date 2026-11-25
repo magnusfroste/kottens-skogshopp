@@ -225,11 +225,12 @@ button:focus-visible {
   .how {
     display: grid;
     grid-template-columns: 1fr auto;
-    grid-template-areas: "art speak" "text text";
+    grid-template-areas: "art art" "text speak";
+    align-items: center;
     gap: 8px 10px;
   }
   .how-art { grid-area: art; justify-content: center; }
-  .how-text { grid-area: text; text-align: center; }
+  .how-text { grid-area: text; text-align: left; }
   .how .speak-btn { grid-area: speak; }
 }
 

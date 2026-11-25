@@ -72,6 +72,14 @@ function SpeakerIcon() {
   );
 }
 
+function PlayIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="icon" aria-hidden="true">
+      <path d="M8 5 L19 12 L8 19 Z" fill="currentColor" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function SoundIcon({ on }) {
   return (
     <svg viewBox="0 0 24 24" className="icon" aria-hidden="true">
@@ -316,8 +324,8 @@ export default function App() {
               <SymbolIcon id="bar" color="#d95f8a" className="how-treasure" />
             </span>
             <span className="how-text">{how}</span>
-            <button type="button" className="speak-btn" onClick={() => speak(how)} aria-label="Läs upp instruktionen">
-              <SpeakerIcon />
+            <button type="button" className="speak-btn" onClick={() => speak(how)} aria-label="Lyssna på instruktionen">
+              <PlayIcon />
             </button>
           </div>
 
