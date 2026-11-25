@@ -7,21 +7,22 @@ export const PATTERN_LEVELS = [
   { id: 'p1', track: 'pattern', name: 'Vartannat', info: 'löv, blomma, löv …', shape: 'AB', colors: 1 },
   { id: 'p2', track: 'pattern', name: 'Dubbla', info: 'löv, löv, blomma …', shape: 'AAB', colors: 1 },
   { id: 'p3', track: 'pattern', name: 'Tre sorter', info: 'löv, blomma, bär …', shape: 'ABC', colors: 2 },
+  { id: 'p4', track: 'pattern', name: 'Fyra sorters bär', info: 'löv, blomma, bär …', colors: 3, shape: 'ABCD' },
 ];
 
-const RULES = { AB: [0, 1], AAB: [0, 0, 1], ABB: [0, 1, 1], ABC: [0, 1, 2] };
+const RULES = { AB: [0, 1], AAB: [0, 0, 1], ABB: [0, 1, 1], ABC: [0, 1, 2], ABCD: [0, 1, 2, 3] };
 
 // Raden som visas: hela varv plus en bit, så svaret aldrig står sist i raden.
-function shownFor(shape, heat) {
+const shownFor = (shape, heat) => {
   const rule = RULES[shape];
   const len = rule.length * 2 + (heat > 0 ? 1 : 0) + (heat > 1 ? 1 : 0);
   return { rule, len };
-}
+};
 
 export function makePatternTask(level, heat, previous) {
   const shape = level.shape === 'AAB' && rnd(2) === 0 ? 'ABB' : level.shape;
   const { rule, len } = shownFor(shape, heat);
-  const count = rule.length === 3 ? 3 : 2;
+  const count = Math.min(rule.length, SYMBOLS.length); // en symbol per plats – också för fyra sorter (ABCD)
 
   let parts;
   let shown;

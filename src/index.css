@@ -236,11 +236,10 @@ button:focus-visible {
 
 /* Fyra banor på startsidan: siffror, symboler, mönster och antal. */
 .tracks {
-  flex: 1;
-  min-height: 0;
+  flex: 0 0 auto; /* höjden kommer från innehållet – inget spiller ut över skogsskatten */
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  grid-auto-rows: 1fr;
+  grid-auto-rows: auto;
   gap: clamp(8px, 1.6vmin, 14px);
 }
 .track {
@@ -281,7 +280,7 @@ button:focus-visible {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); /* en nivå per kolumn – 4 nivåer ryms */
   gap: clamp(8px, 1.6vmin, 14px);
 }
 .track .level-card { padding: clamp(6px, 1.4vmin, 12px); gap: 4px; border-width: 2px; border-radius: 18px; }
@@ -322,7 +321,7 @@ button:focus-visible {
 
 @media (orientation: portrait) {
   .tracks { grid-template-columns: 1fr; }
-  .levels { grid-template-columns: repeat(3, 1fr); }
+  .levels { grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); }
   .level-card { flex-direction: column; justify-content: center; text-align: center; gap: 4px; padding: 6px; }
   .level-card .level-stars { margin-left: 0; }
   .level-info { display: none; }

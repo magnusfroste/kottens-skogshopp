@@ -10,12 +10,14 @@ export const LEVELS = [
   { id: 1, track: 'math', name: 'Plus till 10', info: 'Addition upp till 10', op: '+', max: 10 },
   { id: 2, track: 'math', name: 'Plus till 20', info: 'Addition upp till 20', op: '+', max: 20 },
   { id: 3, track: 'math', name: 'Minus till 10', info: 'Subtraktion upp till 10', op: '−', max: 10 },
+  { id: 4, track: 'math', name: 'Blandat 20', info: 'Plus och minus upp till 20', op: '+', mixed: true, max: 20 },
 ];
 
 export const MATCH_LEVELS = [
   { id: 'm1', track: 'match', heat: 0, name: 'Likadana', info: 'Hitta samma symbol' },
   { id: 'm2', track: 'match', heat: 1, name: 'Samma färg', info: 'Form och färg ska stämma' },
   { id: 'm3', track: 'match', heat: 2, name: 'Spegelvänd', info: 'Leta noga – en är spegelvänd' },
+  { id: 'm4', track: 'match', heat: 3, name: 'Hårfina skillnader', info: 'Spegelvänd och annan färg' },
 ];
 
 export const TRACKS = [
@@ -86,6 +88,9 @@ function makeMatchTask(level, previous) {
   if (heat >= 2 && symbol.chiral) {
     add({ symbol: symbol.id, name: symbol.def, color, mirror: true });
   }
+  if (heat >= 3 && symbol.chiral && MATCH_COLORS.length > 1) {
+    add({ symbol: symbol.id, name: symbol.def, color: pick(MATCH_COLORS.filter((c) => c !== color)), mirror: true });
+  }
   if (heat >= 1) {
     add({ symbol: symbol.id, name: symbol.def, color: pick(MATCH_COLORS.filter((c) => c !== color)), mirror: false });
   }
@@ -107,9 +112,10 @@ export function makeTask(level, heat, previous) {
 
   let task;
   let guard = 0;
+  const op = level.mixed ? pick(['+', '−']) : level.op;
   do {
-    const { a, b, answer } = makeNumbers(level, heat);
-    task = { kind: 'math', a, b, op: level.op, answer, options: makeOptions(answer, level), text: `${a} ${level.op} ${b}` };
+    const { a, b, answer } = makeNumbers({ ...level, op }, heat);
+    task = { kind: 'math', a, b, op, answer, options: makeOptions(answer, level), text: `${a} ${op} ${b}` };
     guard++;
   } while (previous && previous.kind === 'math' && task.text === previous.text && guard < 20);
   return task;
@@ -147,7 +153,7 @@ export const praise = () => pick(PRAISE);
 
 // --- Sparande i webbläsaren (stjärnor per nivå) ---
 const KEY = 'kottens-skogshopp';
-const DEFAULTS = { stars: { 1: 0, 2: 0, 3: 0, m1: 0, m2: 0, m3: 0, p1: 0, p2: 0, p3: 0, a1: 0, a2: 0, a3: 0 }, sound: true, treasures: [] };
+const DEFAULTS = { stars: { 1: 0, 2: 0, 3: 0, 4: 0, m1: 0, m2: 0, m3: 0, m4: 0, p1: 0, p2: 0, p3: 0, p4: 0, a1: 0, a2: 0, a3: 0, a4: 0 }, sound: true, treasures: [] };
 
 export function loadSave() {
   try {
