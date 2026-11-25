@@ -175,6 +175,7 @@ button:focus-visible {
 .start-head .round-btn { margin-left: auto; }
 .start-kotten { width: clamp(64px, 12vmin, 110px); flex: none; }
 .start-kotten .kotten-svg { width: 100%; height: auto; display: block; }
+.start-head > div { min-width: 0; }
 
 .how {
   margin: 0;
@@ -195,7 +196,7 @@ button:focus-visible {
 .how-grodan { width: 44px; height: auto; }
 .how-treasure { width: 30px; height: auto; }
 .how-arrow { font-weight: 800; color: var(--ink-soft); }
-.how-text { flex: 1; min-width: 160px; }
+.how-text { flex: 1 1 160px; min-width: 0; }
 
 /* Låg skärm (t ex liggande mobil): korta ner instruktionen så alla banor syns. */
 @media (max-height: 640px) {
@@ -217,6 +218,19 @@ button:focus-visible {
   .win-gift { font-size: 0.85rem; gap: 6px; }
   .gift-symbol { width: 30px; }
   .win-stars { font-size: 0.95rem; }
+}
+
+/* Smal skärm: instruktionen lägger texten under bilden i stället för att trängas. */
+@media (max-width: 520px) {
+  .how {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "art speak" "text text";
+    gap: 8px 10px;
+  }
+  .how-art { grid-area: art; justify-content: center; }
+  .how-text { grid-area: text; text-align: center; }
+  .how .speak-btn { grid-area: speak; }
 }
 
 /* Fyra banor på startsidan: siffror, symboler, mönster och antal. */
@@ -313,6 +327,12 @@ button:focus-visible {
   .level-info { display: none; }
 }
 
+@media (max-height: 700px), (orientation: portrait) {
+  /* Låt banorna behålla sin naturliga höjd och låt startsidan scrolla i stället. */
+  .tracks { flex: 1 0 auto; grid-auto-rows: auto; }
+  .levels { flex: 1 0 auto; min-width: 0; }
+}
+
 /* --- Spelskärmen --- */
 
 .play {
@@ -337,6 +357,7 @@ button:focus-visible {
 
 .task-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: clamp(10px, 2vmin, 18px);
@@ -392,11 +413,14 @@ button:focus-visible {
   justify-content: center;
   flex-wrap: wrap;
   gap: clamp(8px, 1.6vmin, 16px);
+  max-width: 100%;
+  min-width: 0;
 }
 .pattern-row {
   display: flex;
   align-items: center;
   gap: clamp(3px, 0.8vmin, 8px);
+  max-width: 100%;
   padding: clamp(4px, 1vmin, 9px) clamp(7px, 1.4vmin, 13px);
   border-radius: 20px;
   background: var(--card);
@@ -421,6 +445,13 @@ button:focus-visible {
   color: var(--ink-soft);
 }
 .pattern-question { font-size: clamp(1.05rem, 2.8vmin, 1.6rem); }
+
+/* Smala skärmar: mindre mönsterrutor så alla platser får plats bredvid högtalarknappen. */
+@media (max-width: 520px) {
+  .pattern-item { width: clamp(20px, 5.2vmin, 40px); }
+  .pattern-row { padding: 4px 6px; gap: 2px; }
+  .pattern-question { font-size: 1.05rem; }
+}
 .task {
   margin: 0;
   font-size: clamp(2rem, 7vmin, 3.6rem);

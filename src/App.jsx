@@ -189,6 +189,8 @@ export default function App() {
       const first = makeTask(l, 0);
       setLevel(l);
       setTask(first);
+      // Scenen mäts om när den dyker upp igen, så stenarna inte ärver gamla mått.
+      boxRef.current = { w: 0, h: 0 };
       setSpots(makeSpots(start, FRIEND[shape], wide, boxRef.current));
       setProgress(0);
       setHeat(0);

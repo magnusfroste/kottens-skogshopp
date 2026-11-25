@@ -32,6 +32,7 @@ export function makeSpots(from, to, wide, box = { w: 0, h: 0 }) {
   // Hela stenen ska få plats inne i scenen, annars klipps svaret av i kanten.
   const edge = clear / 2 + 4;
   const keepOut = kottenBox(edge);
+  const friendOut = friendBox(edge);
   for (let x = 16; x <= 86; x += 2) {
     for (let y = 26; y <= 87; y += 2) {
       if (box.w && box.h) {
@@ -39,6 +40,7 @@ export function makeSpots(from, to, wide, box = { w: 0, h: 0 }) {
         const cy = y * py;
         if (cx < edge || cx > box.w - edge || cy < edge || cy > box.h - edge) continue;
         if (keepOut && cx > keepOut.x0 && cx < keepOut.x1 && cy > keepOut.y0 && cy < keepOut.y1) continue;
+        if (friendOut && cx > friendOut.x0 && cx < friendOut.x1 && cy > friendOut.y0 && cy < friendOut.y1) continue;
       }
       const ex = (x - pond.cx) / pond.a;
       const ey = (y - pond.cy) / pond.b;
@@ -81,6 +83,21 @@ function kottenBox(pad) {
   const s = scene.getBoundingClientRect();
   const r = kotten.getBoundingClientRect();
   return { x0: r.left - s.left - pad, x1: r.right - s.left + pad, y0: r.top - s.top - pad, y1: r.bottom - s.top + pad };
+}
+
+// Grodan står på andra stranden – ingen sten får lägga sig över honom.
+function friendBox(pad) {
+  const scene = typeof document !== 'undefined' && document.querySelector('.scene');
+  const friend = scene && scene.querySelector('.friend');
+  if (!friend) return null;
+  const s = scene.getBoundingClientRect();
+  const r = friend.getBoundingClientRect();
+  return {
+    x0: r.left - s.left - pad,
+    x1: r.right - s.left + pad,
+    y0: r.top - s.top - pad,
+    y1: r.bottom - s.top + pad,
+  };
 }
 
 function shuffled(list) {
