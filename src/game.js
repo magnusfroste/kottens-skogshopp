@@ -202,25 +202,5 @@ export function tone(notes, on = true) {
   }
 }
 
-// --- Uppläsning på svenska (startar alltid från ett tryck) ---
-function swedishVoice() {
-  if (!('speechSynthesis' in window)) return null;
-  return speechSynthesis.getVoices().find((v) => /^sv/i.test(v.lang)) || null;
-}
-
-export function speak(text) {
-  if (!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  const voice = swedishVoice();
-  if (voice) u.voice = voice;
-  u.lang = 'sv-SE';
-  u.rate = 0.85;
-  speechSynthesis.speak(u);
-}
-
-if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-  // Gör röstlistan varm så svenska rösten hinns hittas till första trycket.
-  speechSynthesis.getVoices();
-  speechSynthesis.addEventListener?.('voiceschanged', () => speechSynthesis.getVoices());
-}
+// --- Uppläsning: färdiga svenska mp3-klipp, aldrig webbläsarens talsyntes ---
+export { speak, stopSpeech } from './ljud.js';

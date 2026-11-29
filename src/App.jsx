@@ -19,6 +19,7 @@ import {
   writeSave,
   tone,
   speak,
+  stopSpeech,
 } from './game.js';
 
 // Kotten börjar på vänstra stranden och ska över bäcken till Grodan.
@@ -220,7 +221,7 @@ export default function App() {
 
   const goHome = useCallback(() => {
     clearTimers();
-    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    stopSpeech();
     setScreen('start');
     setTask(null);
     setFeedback(null);
@@ -368,7 +369,7 @@ export default function App() {
 
           <Treasures
             items={save.treasures}
-            onRead={() => speak(`Du har samlat ${save.treasures.length} skatter i skogen.`)}
+            onRead={() => speak(`Du har samlat ${save.treasures.length === 0 ? 'inga skatter i skogen.' : `${save.treasures.length} ${save.treasures.length === 1 ? 'skatt' : 'skatter'} i skogen.`}`)}
           />
         </main>
       )}

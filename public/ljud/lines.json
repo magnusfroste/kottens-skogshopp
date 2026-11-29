@@ -1,0 +1,302 @@
+[
+ {
+  "id": "n0",
+  "text": "noll"
+ },
+ {
+  "id": "n1",
+  "text": "ett"
+ },
+ {
+  "id": "n2",
+  "text": "två"
+ },
+ {
+  "id": "n3",
+  "text": "tre"
+ },
+ {
+  "id": "n4",
+  "text": "fyra"
+ },
+ {
+  "id": "n5",
+  "text": "fem"
+ },
+ {
+  "id": "n6",
+  "text": "sex"
+ },
+ {
+  "id": "n7",
+  "text": "sju"
+ },
+ {
+  "id": "n8",
+  "text": "åtta"
+ },
+ {
+  "id": "n9",
+  "text": "nio"
+ },
+ {
+  "id": "n10",
+  "text": "tio"
+ },
+ {
+  "id": "n11",
+  "text": "elva"
+ },
+ {
+  "id": "n12",
+  "text": "tolv"
+ },
+ {
+  "id": "n13",
+  "text": "tretton"
+ },
+ {
+  "id": "n14",
+  "text": "fjorton"
+ },
+ {
+  "id": "n15",
+  "text": "femton"
+ },
+ {
+  "id": "n16",
+  "text": "sexton"
+ },
+ {
+  "id": "n17",
+  "text": "sjutton"
+ },
+ {
+  "id": "n18",
+  "text": "arton"
+ },
+ {
+  "id": "n19",
+  "text": "nitton"
+ },
+ {
+  "id": "n20",
+  "text": "tjugo"
+ },
+ {
+  "id": "n21",
+  "text": "tjugoett"
+ },
+ {
+  "id": "n22",
+  "text": "tjugotvå"
+ },
+ {
+  "id": "n23",
+  "text": "tjugotre"
+ },
+ {
+  "id": "n24",
+  "text": "tjugofyra"
+ },
+ {
+  "id": "n25",
+  "text": "tjugofem"
+ },
+ {
+  "id": "n26",
+  "text": "tjugosex"
+ },
+ {
+  "id": "n27",
+  "text": "tjugosju"
+ },
+ {
+  "id": "n28",
+  "text": "tjugoåtta"
+ },
+ {
+  "id": "n29",
+  "text": "tjugonio"
+ },
+ {
+  "id": "n30",
+  "text": "trettio"
+ },
+ {
+  "id": "n31",
+  "text": "trettioett"
+ },
+ {
+  "id": "n32",
+  "text": "trettiotvå"
+ },
+ {
+  "id": "n33",
+  "text": "trettiotre"
+ },
+ {
+  "id": "n34",
+  "text": "trettiofyra"
+ },
+ {
+  "id": "n35",
+  "text": "trettiofem"
+ },
+ {
+  "id": "n36",
+  "text": "trettiosex"
+ },
+ {
+  "id": "n37",
+  "text": "trettiosju"
+ },
+ {
+  "id": "n38",
+  "text": "trettioåtta"
+ },
+ {
+  "id": "n39",
+  "text": "trettionio"
+ },
+ {
+  "id": "n40",
+  "text": "fyrtio"
+ },
+ {
+  "id": "plus",
+  "text": "plus"
+ },
+ {
+  "id": "minus",
+  "text": "minus"
+ },
+ {
+  "id": "vadblir",
+  "text": "Vad blir det?"
+ },
+ {
+  "id": "likadan",
+  "text": "Hitta den sten som är likadan som"
+ },
+ {
+  "id": "def-lov",
+  "text": "lövet"
+ },
+ {
+  "id": "def-fjad",
+  "text": "fjädern"
+ },
+ {
+  "id": "def-fjarl",
+  "text": "fjärilen"
+ },
+ {
+  "id": "def-blom",
+  "text": "blomman"
+ },
+ {
+  "id": "def-svamp",
+  "text": "svampen"
+ },
+ {
+  "id": "def-ollon",
+  "text": "ekollonet"
+ },
+ {
+  "id": "def-bar",
+  "text": "blåbäret"
+ },
+ {
+  "id": "def-stjarna",
+  "text": "stjärnan"
+ },
+ {
+  "id": "f-roda",
+  "text": "röda"
+ },
+ {
+  "id": "f-grona",
+  "text": "gröna"
+ },
+ {
+  "id": "f-bla",
+  "text": "blå"
+ },
+ {
+  "id": "f-gula",
+  "text": "gula"
+ },
+ {
+  "id": "f-lila",
+  "text": "lila"
+ },
+ {
+  "id": "f-rosa",
+  "text": "rosa"
+ },
+ {
+  "id": "monster",
+  "text": "Titta på mönstret:"
+ },
+ {
+  "id": "vadkommer",
+  "text": "Vad kommer härnäst? Tryck på stenen som kommer härnäst."
+ },
+ {
+  "id": "siffran",
+  "text": "Siffran"
+ },
+ {
+  "id": "medsamma",
+  "text": "Hitta stenen med samma siffra."
+ },
+ {
+  "id": "hittastenmed",
+  "text": "Hitta stenen med"
+ },
+ {
+  "id": "prickar",
+  "text": "prickar."
+ },
+ {
+  "id": "rakna1",
+  "text": "Räkna prickarna. Hitta siffran som visar lika många."
+ },
+ {
+  "id": "rakna2",
+  "text": "Räkna prickarna. Hitta stenen med lika många prickar."
+ },
+ {
+  "id": "how",
+  "text": "Tryck på rätt sten och hoppa till Grodan!"
+ },
+ {
+  "id": "duharsamlat",
+  "text": "Du har samlat"
+ },
+ {
+  "id": "skatt0",
+  "text": "inga skatter i skogen."
+ },
+ {
+  "id": "skatt1",
+  "text": "skatt i skogen."
+ },
+ {
+  "id": "skattn",
+  "text": "skatter i skogen."
+ },
+ {
+  "id": "klart0",
+  "text": "Du klarade det! Kotten är framme hos Grodan. Du fick en stjärna!"
+ },
+ {
+  "id": "klart1",
+  "text": "Du klarade det! Kotten är framme hos Grodan. Du fick en stjärna och hittade"
+ },
+ {
+  "id": "tilskatten",
+  "text": "till skogsskatten!"
+ }
+]
