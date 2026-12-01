@@ -141,7 +141,7 @@ export default function App() {
   const [tries, setTries] = useState(0);
   const [pos, setPos] = useState(START.wide);
   const [perch, setPerch] = useState(null);
-  const [mood, setMood] = useState('glad');
+  const [mood, setMood] = useState('vantar');
   const [hopping, setHopping] = useState(false);
   const [feedback, setFeedback] = useState(null);
   const [gift, setGift] = useState(null);
@@ -207,7 +207,7 @@ export default function App() {
       setTries(0);
       setPos(start);
       setPerch(null);
-      setMood('glad');
+      setMood('granskar');
       setFeedback(null);
       setGift(null);
       setStoneState({});
@@ -240,7 +240,7 @@ export default function App() {
       const landing = spots[index] || START[shape];
       setLocked(true);
       setStoneState({ [index]: 'right' });
-      setMood('hopp');
+      setMood('godkand');
       setHopping(true);
       setPos(landing);
       setPerch(landing);
@@ -256,7 +256,7 @@ export default function App() {
         setHopping(false);
         if (next >= GOAL) {
           setPos(FRIEND[shape]);
-          setMood('stjarna');
+          setMood('jublar');
           setFeedback({ kind: 'ok', text: 'Äntligen framme! Hej Grodan!' });
           tone([[523, 0.14], [659, 0.14], [784, 0.14], [1047, 0.3]], save.sound);
           const found = newTreasure();
@@ -274,7 +274,7 @@ export default function App() {
           setTries(0);
           setTask(makeTask(level, newHeat, task));
           setSpots(makeSpots(landing, FRIEND[shape], wide, boxRef.current));
-          setMood('glad');
+          setMood('vantar');
           setFeedback(null);
           setStoneState({});
           setLocked(false);
@@ -286,12 +286,12 @@ export default function App() {
       setStreak(0);
       if (newTries >= 3) setHeat((h) => Math.max(0, h - 1));
       setStoneState({ [index]: 'wrong' });
-      setMood('fel');
+      setMood('forsok');
       setFeedback({ kind: 'no', text: hintFor(task, newTries) });
       tone([[220, 0.25]], save.sound);
       later(() => {
         setStoneState((s) => (s[index] === 'wrong' ? {} : s));
-        setMood('glad');
+        setMood('vantar');
       }, 700);
     }
   };
@@ -308,7 +308,7 @@ export default function App() {
         <main className="start">
           <header className="start-head">
             <div className="start-kotten">
-              <Kotten mood="glad" />
+              <Kotten mood="hej" />
             </div>
             <div>
               <h1>Kottens skogshopp</h1>
@@ -489,7 +489,7 @@ export default function App() {
       {screen === 'win' && (
         <main className="win">
           <div className="win-kotten">
-            <Kotten mood="stjarna" />
+            <Kotten mood="jublar" />
             <Grodan className="win-friend" />
             <Star className="win-star" />
           </div>
