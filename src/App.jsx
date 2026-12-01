@@ -298,6 +298,9 @@ export default function App() {
 
   const readTask = () => task && speak(taskSpeech(task));
   const how = 'Tryck på rätt sten och hoppa till Grodan!';
+  const allLevels = TRACKS.flatMap((t) => t.levels);
+  const nextLevel = allLevels.find((l) => !(save.stars[l.id] > 0)) || allLevels[0];
+  const started = allLevels.some((l) => save.stars[l.id] > 0);
 
   return (
     <div className="game">
@@ -329,6 +332,15 @@ export default function App() {
               <PlayIcon />
             </button>
           </div>
+
+          <button type="button" className="big-btn continue-btn" onClick={() => startLevel(nextLevel)}>
+            <PlayIcon />
+            {started ? `Fortsätt: ${nextLevel.name}` : 'Börja spela'}
+          </button>
+
+          <h2 className="start-heading">
+            {started ? 'Välj bana' : 'Fyra banor att hoppa'}
+          </h2>
 
           <div className="tracks">
             {TRACKS.map((track) => (
