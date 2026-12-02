@@ -168,8 +168,8 @@ button:focus-visible {
   display: flex;
   align-items: center;
   gap: clamp(12px, 2.5vmin, 22px);
-  /* Kotten uppe till vänster är plattformens hemknapp – låt hörnet vara tomt. */
-  padding: clamp(6px, 1.5vmin, 14px) 0 0 max(76px, calc(env(safe-area-inset-left) + 76px));
+  /* Kotten uppe till vänster är plattformens hemknapp – hörnet lämnas tomt. */
+  padding: clamp(6px, 1.5vmin, 14px) 0 0;
 }
 .start-head h1 {
   margin: 0;

@@ -307,12 +307,6 @@ export default function App() {
       {screen === 'start' && (
         <main className="start">
           <header className="start-head">
-<<<<<<< HEAD
-            <div className="start-kotten">
-              <Kotten mood="hej" />
-            </div>
-=======
->>>>>>> refs/remotes/repo/main
             <div>
               <h1>Kottens skogshopp</h1>
               <p className="tagline">Hoppa över bäcken till Grodan!</p>
