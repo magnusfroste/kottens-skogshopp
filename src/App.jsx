@@ -304,9 +304,6 @@ export default function App() {
       {screen === 'start' && (
         <main className="start">
           <header className="start-head">
-            <div className="start-kotten">
-              <Kotten mood="glad" />
-            </div>
             <div>
               <h1>Kottens skogshopp</h1>
               <p className="tagline">Hoppa över bäcken till Grodan!</p>
