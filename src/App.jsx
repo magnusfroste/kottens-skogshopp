@@ -307,9 +307,12 @@ export default function App() {
       {screen === 'start' && (
         <main className="start">
           <header className="start-head">
+<<<<<<< HEAD
             <div className="start-kotten">
               <Kotten mood="hej" />
             </div>
+=======
+>>>>>>> refs/remotes/repo/main
             <div>
               <h1>Kottens skogshopp</h1>
               <p className="tagline">Hoppa över bäcken till Grodan!</p>
@@ -383,6 +386,8 @@ export default function App() {
             items={save.treasures}
             onRead={() => speak(`Du har samlat ${save.treasures.length === 0 ? 'inga skatter i skogen.' : `${save.treasures.length} ${save.treasures.length === 1 ? 'skatt' : 'skatter'} i skogen.`}`)}
           />
+
+          <p className="rostkredit"><a href="larare.html#rosten">Röst: OmniVoice · CC BY-NC</a></p>
         </main>
       )}
 
