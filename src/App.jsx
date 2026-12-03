@@ -400,7 +400,7 @@ export default function App() {
             </p>
             <p>
               Röst: OmniVoice (k2-fsa) · CC BY-NC. Mer om rösten, källor och licenser finns på{' '}
-              <a href="larare.html">sidan för lärare</a>. Version 1 · uppdaterad 3 december 2026.
+              <a href="larare.html">sidan för lärare</a>. Version 2 · uppdaterad 3 december 2026.
             </p>
           </details>
         </main>
