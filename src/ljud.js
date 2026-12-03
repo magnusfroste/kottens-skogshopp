@@ -98,34 +98,68 @@ export function clipIds(text) {
 }
 
 const base = (import.meta.env && import.meta.env.BASE_URL) || '/';
+// Kö: en replik klipps aldrig av. En replik (flera klipp efter varandra) som kommer medan en
+// annan hörs väntar på sin tur; högst 2 väntar (den äldsta släpps) och samma replik ställs inte i
+// kö två gånger i rad. stopSpeech() (hem, ljud av) stoppar och tömmer kön.
 let current = null;
+let currentKey = null;
+let startedAt = 0;
+let queue = [];
 
 export function stopSpeech() {
+  queue = [];
   if (current) {
-    current.pause();
-    current = null;
+    try { current.pause(); } catch {}
   }
+  current = null;
+  currentKey = null;
 }
 
-export function playClips(ids) {
-  stopSpeech();
+function idle() {
+  return !current || current.ended || (current.paused && Date.now() - startedAt > 1000);
+}
+
+function startClips(ids) {
   // alla klipp hämtas direkt, så nästa börjar utan paus när det förra är slut
   const clips = ids.map((id) => {
     const a = new Audio(`${base}ljud/${id}.mp3`);
     a.preload = 'auto';
     return a;
   });
+  currentKey = ids.join(' ');
   let i = 0;
   const next = () => {
-    if (i >= clips.length) return;
+    if (i >= clips.length) {
+      current = null;
+      currentKey = null;
+      const n = queue.shift();
+      if (n) startClips(n);
+      return;
+    }
     const audio = clips[i];
     i += 1;
     current = audio;
-    audio.onended = next;
-    audio.onerror = next;
-    audio.play().catch(() => {});
+    startedAt = Date.now();
+    const done = () => { if (current === audio) next(); };
+    audio.onended = done;
+    audio.onerror = done;
+    audio.play().catch(() => setTimeout(done, 0));
   };
   next();
+}
+
+export function playClips(ids) {
+  if (!ids || !ids.length) return;
+  if (idle()) {
+    queue = [];
+    startClips(ids);
+    return;
+  }
+  const key = ids.join(' ');
+  const last = queue.length ? queue[queue.length - 1].join(' ') : currentKey;
+  if (last === key) return;
+  queue.push(ids);
+  if (queue.length > 2) queue.shift();
 }
 
 export function speak(text) {

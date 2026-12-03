@@ -228,7 +228,10 @@ export default function App() {
     setStoneState({});
   }, [clearTimers]);
 
-  const toggleSound = () => setSave((s) => ({ ...s, sound: !s.sound }));
+  const toggleSound = () => {
+    if (save.sound) stopSpeech();
+    setSave((s) => ({ ...s, sound: !s.sound }));
+  };
 
   const onPick = (index) => {
     if (locked || !task || screen !== 'play') return;
@@ -400,7 +403,7 @@ export default function App() {
             </p>
             <p>
               Rösten är gjord med ElevenLabs. Mer om rösten, källor och licenser finns på{' '}
-              <a href="larare.html">sidan för lärare</a>. Version 4 · uppdaterad 3 december 2026.
+              <a href="larare.html">sidan för lärare</a>. Version 5 · uppdaterad 3 december 2026.
             </p>
           </details>
         </main>
