@@ -381,7 +381,7 @@ export default function App() {
             onRead={() => speak(`Du har samlat ${save.treasures.length === 0 ? 'inga skatter i skogen.' : `${save.treasures.length} ${save.treasures.length === 1 ? 'skatt' : 'skatter'} i skogen.`}`)}
           />
 
-          <p className="rostkredit"><a href="larare.html#rosten">Röst: OmniVoice · CC BY-NC</a></p>
+          <p className="rostkredit"><a href="larare.html#rosten">Röst: ElevenLabs</a></p>
 
           <details className="vuxen">
             <summary>För dig som är vuxen</summary>
@@ -399,8 +399,8 @@ export default function App() {
               egna filer, så appen fungerar utan internet.
             </p>
             <p>
-              Röst: OmniVoice (k2-fsa) · CC BY-NC. Mer om rösten, källor och licenser finns på{' '}
-              <a href="larare.html">sidan för lärare</a>. Version 2 · uppdaterad 3 december 2026.
+              Rösten är gjord med ElevenLabs. Mer om rösten, källor och licenser finns på{' '}
+              <a href="larare.html">sidan för lärare</a>. Version 3 · uppdaterad 3 december 2026.
             </p>
           </details>
         </main>
