@@ -298,5 +298,1713 @@
  {
   "id": "tilskatten",
   "text": "till skogsskatten!"
+ },
+ {
+  "id": "e1p1",
+  "text": "ett plus ett"
+ },
+ {
+  "id": "e1p2",
+  "text": "ett plus två"
+ },
+ {
+  "id": "e2p1",
+  "text": "två plus ett"
+ },
+ {
+  "id": "e1p3",
+  "text": "ett plus tre"
+ },
+ {
+  "id": "e2p2",
+  "text": "två plus två"
+ },
+ {
+  "id": "e3p1",
+  "text": "tre plus ett"
+ },
+ {
+  "id": "e1p4",
+  "text": "ett plus fyra"
+ },
+ {
+  "id": "e2p3",
+  "text": "två plus tre"
+ },
+ {
+  "id": "e3p2",
+  "text": "tre plus två"
+ },
+ {
+  "id": "e4p1",
+  "text": "fyra plus ett"
+ },
+ {
+  "id": "e1p5",
+  "text": "ett plus fem"
+ },
+ {
+  "id": "e2p4",
+  "text": "två plus fyra"
+ },
+ {
+  "id": "e3p3",
+  "text": "tre plus tre"
+ },
+ {
+  "id": "e4p2",
+  "text": "fyra plus två"
+ },
+ {
+  "id": "e5p1",
+  "text": "fem plus ett"
+ },
+ {
+  "id": "e1p6",
+  "text": "ett plus sex"
+ },
+ {
+  "id": "e2p5",
+  "text": "två plus fem"
+ },
+ {
+  "id": "e3p4",
+  "text": "tre plus fyra"
+ },
+ {
+  "id": "e4p3",
+  "text": "fyra plus tre"
+ },
+ {
+  "id": "e5p2",
+  "text": "fem plus två"
+ },
+ {
+  "id": "e6p1",
+  "text": "sex plus ett"
+ },
+ {
+  "id": "e1p7",
+  "text": "ett plus sju"
+ },
+ {
+  "id": "e2p6",
+  "text": "två plus sex"
+ },
+ {
+  "id": "e3p5",
+  "text": "tre plus fem"
+ },
+ {
+  "id": "e4p4",
+  "text": "fyra plus fyra"
+ },
+ {
+  "id": "e5p3",
+  "text": "fem plus tre"
+ },
+ {
+  "id": "e6p2",
+  "text": "sex plus två"
+ },
+ {
+  "id": "e7p1",
+  "text": "sju plus ett"
+ },
+ {
+  "id": "e1p8",
+  "text": "ett plus åtta"
+ },
+ {
+  "id": "e2p7",
+  "text": "två plus sju"
+ },
+ {
+  "id": "e3p6",
+  "text": "tre plus sex"
+ },
+ {
+  "id": "e4p5",
+  "text": "fyra plus fem"
+ },
+ {
+  "id": "e5p4",
+  "text": "fem plus fyra"
+ },
+ {
+  "id": "e6p3",
+  "text": "sex plus tre"
+ },
+ {
+  "id": "e7p2",
+  "text": "sju plus två"
+ },
+ {
+  "id": "e8p1",
+  "text": "åtta plus ett"
+ },
+ {
+  "id": "e1p9",
+  "text": "ett plus nio"
+ },
+ {
+  "id": "e2p8",
+  "text": "två plus åtta"
+ },
+ {
+  "id": "e3p7",
+  "text": "tre plus sju"
+ },
+ {
+  "id": "e4p6",
+  "text": "fyra plus sex"
+ },
+ {
+  "id": "e5p5",
+  "text": "fem plus fem"
+ },
+ {
+  "id": "e6p4",
+  "text": "sex plus fyra"
+ },
+ {
+  "id": "e7p3",
+  "text": "sju plus tre"
+ },
+ {
+  "id": "e8p2",
+  "text": "åtta plus två"
+ },
+ {
+  "id": "e9p1",
+  "text": "nio plus ett"
+ },
+ {
+  "id": "e1p10",
+  "text": "ett plus tio"
+ },
+ {
+  "id": "e2p9",
+  "text": "två plus nio"
+ },
+ {
+  "id": "e3p8",
+  "text": "tre plus åtta"
+ },
+ {
+  "id": "e4p7",
+  "text": "fyra plus sju"
+ },
+ {
+  "id": "e5p6",
+  "text": "fem plus sex"
+ },
+ {
+  "id": "e6p5",
+  "text": "sex plus fem"
+ },
+ {
+  "id": "e7p4",
+  "text": "sju plus fyra"
+ },
+ {
+  "id": "e8p3",
+  "text": "åtta plus tre"
+ },
+ {
+  "id": "e9p2",
+  "text": "nio plus två"
+ },
+ {
+  "id": "e10p1",
+  "text": "tio plus ett"
+ },
+ {
+  "id": "e1p11",
+  "text": "ett plus elva"
+ },
+ {
+  "id": "e2p10",
+  "text": "två plus tio"
+ },
+ {
+  "id": "e3p9",
+  "text": "tre plus nio"
+ },
+ {
+  "id": "e4p8",
+  "text": "fyra plus åtta"
+ },
+ {
+  "id": "e5p7",
+  "text": "fem plus sju"
+ },
+ {
+  "id": "e6p6",
+  "text": "sex plus sex"
+ },
+ {
+  "id": "e7p5",
+  "text": "sju plus fem"
+ },
+ {
+  "id": "e8p4",
+  "text": "åtta plus fyra"
+ },
+ {
+  "id": "e9p3",
+  "text": "nio plus tre"
+ },
+ {
+  "id": "e10p2",
+  "text": "tio plus två"
+ },
+ {
+  "id": "e11p1",
+  "text": "elva plus ett"
+ },
+ {
+  "id": "e1p12",
+  "text": "ett plus tolv"
+ },
+ {
+  "id": "e2p11",
+  "text": "två plus elva"
+ },
+ {
+  "id": "e3p10",
+  "text": "tre plus tio"
+ },
+ {
+  "id": "e4p9",
+  "text": "fyra plus nio"
+ },
+ {
+  "id": "e5p8",
+  "text": "fem plus åtta"
+ },
+ {
+  "id": "e6p7",
+  "text": "sex plus sju"
+ },
+ {
+  "id": "e7p6",
+  "text": "sju plus sex"
+ },
+ {
+  "id": "e8p5",
+  "text": "åtta plus fem"
+ },
+ {
+  "id": "e9p4",
+  "text": "nio plus fyra"
+ },
+ {
+  "id": "e10p3",
+  "text": "tio plus tre"
+ },
+ {
+  "id": "e11p2",
+  "text": "elva plus två"
+ },
+ {
+  "id": "e12p1",
+  "text": "tolv plus ett"
+ },
+ {
+  "id": "e1p13",
+  "text": "ett plus tretton"
+ },
+ {
+  "id": "e2p12",
+  "text": "två plus tolv"
+ },
+ {
+  "id": "e3p11",
+  "text": "tre plus elva"
+ },
+ {
+  "id": "e4p10",
+  "text": "fyra plus tio"
+ },
+ {
+  "id": "e5p9",
+  "text": "fem plus nio"
+ },
+ {
+  "id": "e6p8",
+  "text": "sex plus åtta"
+ },
+ {
+  "id": "e7p7",
+  "text": "sju plus sju"
+ },
+ {
+  "id": "e8p6",
+  "text": "åtta plus sex"
+ },
+ {
+  "id": "e9p5",
+  "text": "nio plus fem"
+ },
+ {
+  "id": "e10p4",
+  "text": "tio plus fyra"
+ },
+ {
+  "id": "e11p3",
+  "text": "elva plus tre"
+ },
+ {
+  "id": "e12p2",
+  "text": "tolv plus två"
+ },
+ {
+  "id": "e13p1",
+  "text": "tretton plus ett"
+ },
+ {
+  "id": "e1p14",
+  "text": "ett plus fjorton"
+ },
+ {
+  "id": "e2p13",
+  "text": "två plus tretton"
+ },
+ {
+  "id": "e3p12",
+  "text": "tre plus tolv"
+ },
+ {
+  "id": "e4p11",
+  "text": "fyra plus elva"
+ },
+ {
+  "id": "e5p10",
+  "text": "fem plus tio"
+ },
+ {
+  "id": "e6p9",
+  "text": "sex plus nio"
+ },
+ {
+  "id": "e7p8",
+  "text": "sju plus åtta"
+ },
+ {
+  "id": "e8p7",
+  "text": "åtta plus sju"
+ },
+ {
+  "id": "e9p6",
+  "text": "nio plus sex"
+ },
+ {
+  "id": "e10p5",
+  "text": "tio plus fem"
+ },
+ {
+  "id": "e11p4",
+  "text": "elva plus fyra"
+ },
+ {
+  "id": "e12p3",
+  "text": "tolv plus tre"
+ },
+ {
+  "id": "e13p2",
+  "text": "tretton plus två"
+ },
+ {
+  "id": "e14p1",
+  "text": "fjorton plus ett"
+ },
+ {
+  "id": "e1p15",
+  "text": "ett plus femton"
+ },
+ {
+  "id": "e2p14",
+  "text": "två plus fjorton"
+ },
+ {
+  "id": "e3p13",
+  "text": "tre plus tretton"
+ },
+ {
+  "id": "e4p12",
+  "text": "fyra plus tolv"
+ },
+ {
+  "id": "e5p11",
+  "text": "fem plus elva"
+ },
+ {
+  "id": "e6p10",
+  "text": "sex plus tio"
+ },
+ {
+  "id": "e7p9",
+  "text": "sju plus nio"
+ },
+ {
+  "id": "e8p8",
+  "text": "åtta plus åtta"
+ },
+ {
+  "id": "e9p7",
+  "text": "nio plus sju"
+ },
+ {
+  "id": "e10p6",
+  "text": "tio plus sex"
+ },
+ {
+  "id": "e11p5",
+  "text": "elva plus fem"
+ },
+ {
+  "id": "e12p4",
+  "text": "tolv plus fyra"
+ },
+ {
+  "id": "e13p3",
+  "text": "tretton plus tre"
+ },
+ {
+  "id": "e14p2",
+  "text": "fjorton plus två"
+ },
+ {
+  "id": "e15p1",
+  "text": "femton plus ett"
+ },
+ {
+  "id": "e1p16",
+  "text": "ett plus sexton"
+ },
+ {
+  "id": "e2p15",
+  "text": "två plus femton"
+ },
+ {
+  "id": "e3p14",
+  "text": "tre plus fjorton"
+ },
+ {
+  "id": "e4p13",
+  "text": "fyra plus tretton"
+ },
+ {
+  "id": "e5p12",
+  "text": "fem plus tolv"
+ },
+ {
+  "id": "e6p11",
+  "text": "sex plus elva"
+ },
+ {
+  "id": "e7p10",
+  "text": "sju plus tio"
+ },
+ {
+  "id": "e8p9",
+  "text": "åtta plus nio"
+ },
+ {
+  "id": "e9p8",
+  "text": "nio plus åtta"
+ },
+ {
+  "id": "e10p7",
+  "text": "tio plus sju"
+ },
+ {
+  "id": "e11p6",
+  "text": "elva plus sex"
+ },
+ {
+  "id": "e12p5",
+  "text": "tolv plus fem"
+ },
+ {
+  "id": "e13p4",
+  "text": "tretton plus fyra"
+ },
+ {
+  "id": "e14p3",
+  "text": "fjorton plus tre"
+ },
+ {
+  "id": "e15p2",
+  "text": "femton plus två"
+ },
+ {
+  "id": "e16p1",
+  "text": "sexton plus ett"
+ },
+ {
+  "id": "e1p17",
+  "text": "ett plus sjutton"
+ },
+ {
+  "id": "e2p16",
+  "text": "två plus sexton"
+ },
+ {
+  "id": "e3p15",
+  "text": "tre plus femton"
+ },
+ {
+  "id": "e4p14",
+  "text": "fyra plus fjorton"
+ },
+ {
+  "id": "e5p13",
+  "text": "fem plus tretton"
+ },
+ {
+  "id": "e6p12",
+  "text": "sex plus tolv"
+ },
+ {
+  "id": "e7p11",
+  "text": "sju plus elva"
+ },
+ {
+  "id": "e8p10",
+  "text": "åtta plus tio"
+ },
+ {
+  "id": "e9p9",
+  "text": "nio plus nio"
+ },
+ {
+  "id": "e10p8",
+  "text": "tio plus åtta"
+ },
+ {
+  "id": "e11p7",
+  "text": "elva plus sju"
+ },
+ {
+  "id": "e12p6",
+  "text": "tolv plus sex"
+ },
+ {
+  "id": "e13p5",
+  "text": "tretton plus fem"
+ },
+ {
+  "id": "e14p4",
+  "text": "fjorton plus fyra"
+ },
+ {
+  "id": "e15p3",
+  "text": "femton plus tre"
+ },
+ {
+  "id": "e16p2",
+  "text": "sexton plus två"
+ },
+ {
+  "id": "e17p1",
+  "text": "sjutton plus ett"
+ },
+ {
+  "id": "e1p18",
+  "text": "ett plus arton"
+ },
+ {
+  "id": "e2p17",
+  "text": "två plus sjutton"
+ },
+ {
+  "id": "e3p16",
+  "text": "tre plus sexton"
+ },
+ {
+  "id": "e4p15",
+  "text": "fyra plus femton"
+ },
+ {
+  "id": "e5p14",
+  "text": "fem plus fjorton"
+ },
+ {
+  "id": "e6p13",
+  "text": "sex plus tretton"
+ },
+ {
+  "id": "e7p12",
+  "text": "sju plus tolv"
+ },
+ {
+  "id": "e8p11",
+  "text": "åtta plus elva"
+ },
+ {
+  "id": "e9p10",
+  "text": "nio plus tio"
+ },
+ {
+  "id": "e10p9",
+  "text": "tio plus nio"
+ },
+ {
+  "id": "e11p8",
+  "text": "elva plus åtta"
+ },
+ {
+  "id": "e12p7",
+  "text": "tolv plus sju"
+ },
+ {
+  "id": "e13p6",
+  "text": "tretton plus sex"
+ },
+ {
+  "id": "e14p5",
+  "text": "fjorton plus fem"
+ },
+ {
+  "id": "e15p4",
+  "text": "femton plus fyra"
+ },
+ {
+  "id": "e16p3",
+  "text": "sexton plus tre"
+ },
+ {
+  "id": "e17p2",
+  "text": "sjutton plus två"
+ },
+ {
+  "id": "e18p1",
+  "text": "arton plus ett"
+ },
+ {
+  "id": "e1p19",
+  "text": "ett plus nitton"
+ },
+ {
+  "id": "e2p18",
+  "text": "två plus arton"
+ },
+ {
+  "id": "e3p17",
+  "text": "tre plus sjutton"
+ },
+ {
+  "id": "e4p16",
+  "text": "fyra plus sexton"
+ },
+ {
+  "id": "e5p15",
+  "text": "fem plus femton"
+ },
+ {
+  "id": "e6p14",
+  "text": "sex plus fjorton"
+ },
+ {
+  "id": "e7p13",
+  "text": "sju plus tretton"
+ },
+ {
+  "id": "e8p12",
+  "text": "åtta plus tolv"
+ },
+ {
+  "id": "e9p11",
+  "text": "nio plus elva"
+ },
+ {
+  "id": "e10p10",
+  "text": "tio plus tio"
+ },
+ {
+  "id": "e11p9",
+  "text": "elva plus nio"
+ },
+ {
+  "id": "e12p8",
+  "text": "tolv plus åtta"
+ },
+ {
+  "id": "e13p7",
+  "text": "tretton plus sju"
+ },
+ {
+  "id": "e14p6",
+  "text": "fjorton plus sex"
+ },
+ {
+  "id": "e15p5",
+  "text": "femton plus fem"
+ },
+ {
+  "id": "e16p4",
+  "text": "sexton plus fyra"
+ },
+ {
+  "id": "e17p3",
+  "text": "sjutton plus tre"
+ },
+ {
+  "id": "e18p2",
+  "text": "arton plus två"
+ },
+ {
+  "id": "e19p1",
+  "text": "nitton plus ett"
+ },
+ {
+  "id": "e2m1",
+  "text": "två minus ett"
+ },
+ {
+  "id": "e2m2",
+  "text": "två minus två"
+ },
+ {
+  "id": "e3m1",
+  "text": "tre minus ett"
+ },
+ {
+  "id": "e3m2",
+  "text": "tre minus två"
+ },
+ {
+  "id": "e3m3",
+  "text": "tre minus tre"
+ },
+ {
+  "id": "e4m1",
+  "text": "fyra minus ett"
+ },
+ {
+  "id": "e4m2",
+  "text": "fyra minus två"
+ },
+ {
+  "id": "e4m3",
+  "text": "fyra minus tre"
+ },
+ {
+  "id": "e4m4",
+  "text": "fyra minus fyra"
+ },
+ {
+  "id": "e5m1",
+  "text": "fem minus ett"
+ },
+ {
+  "id": "e5m2",
+  "text": "fem minus två"
+ },
+ {
+  "id": "e5m3",
+  "text": "fem minus tre"
+ },
+ {
+  "id": "e5m4",
+  "text": "fem minus fyra"
+ },
+ {
+  "id": "e5m5",
+  "text": "fem minus fem"
+ },
+ {
+  "id": "e6m1",
+  "text": "sex minus ett"
+ },
+ {
+  "id": "e6m2",
+  "text": "sex minus två"
+ },
+ {
+  "id": "e6m3",
+  "text": "sex minus tre"
+ },
+ {
+  "id": "e6m4",
+  "text": "sex minus fyra"
+ },
+ {
+  "id": "e6m5",
+  "text": "sex minus fem"
+ },
+ {
+  "id": "e6m6",
+  "text": "sex minus sex"
+ },
+ {
+  "id": "e7m1",
+  "text": "sju minus ett"
+ },
+ {
+  "id": "e7m2",
+  "text": "sju minus två"
+ },
+ {
+  "id": "e7m3",
+  "text": "sju minus tre"
+ },
+ {
+  "id": "e7m4",
+  "text": "sju minus fyra"
+ },
+ {
+  "id": "e7m5",
+  "text": "sju minus fem"
+ },
+ {
+  "id": "e7m6",
+  "text": "sju minus sex"
+ },
+ {
+  "id": "e7m7",
+  "text": "sju minus sju"
+ },
+ {
+  "id": "e8m1",
+  "text": "åtta minus ett"
+ },
+ {
+  "id": "e8m2",
+  "text": "åtta minus två"
+ },
+ {
+  "id": "e8m3",
+  "text": "åtta minus tre"
+ },
+ {
+  "id": "e8m4",
+  "text": "åtta minus fyra"
+ },
+ {
+  "id": "e8m5",
+  "text": "åtta minus fem"
+ },
+ {
+  "id": "e8m6",
+  "text": "åtta minus sex"
+ },
+ {
+  "id": "e8m7",
+  "text": "åtta minus sju"
+ },
+ {
+  "id": "e8m8",
+  "text": "åtta minus åtta"
+ },
+ {
+  "id": "e9m1",
+  "text": "nio minus ett"
+ },
+ {
+  "id": "e9m2",
+  "text": "nio minus två"
+ },
+ {
+  "id": "e9m3",
+  "text": "nio minus tre"
+ },
+ {
+  "id": "e9m4",
+  "text": "nio minus fyra"
+ },
+ {
+  "id": "e9m5",
+  "text": "nio minus fem"
+ },
+ {
+  "id": "e9m6",
+  "text": "nio minus sex"
+ },
+ {
+  "id": "e9m7",
+  "text": "nio minus sju"
+ },
+ {
+  "id": "e9m8",
+  "text": "nio minus åtta"
+ },
+ {
+  "id": "e9m9",
+  "text": "nio minus nio"
+ },
+ {
+  "id": "e10m1",
+  "text": "tio minus ett"
+ },
+ {
+  "id": "e10m2",
+  "text": "tio minus två"
+ },
+ {
+  "id": "e10m3",
+  "text": "tio minus tre"
+ },
+ {
+  "id": "e10m4",
+  "text": "tio minus fyra"
+ },
+ {
+  "id": "e10m5",
+  "text": "tio minus fem"
+ },
+ {
+  "id": "e10m6",
+  "text": "tio minus sex"
+ },
+ {
+  "id": "e10m7",
+  "text": "tio minus sju"
+ },
+ {
+  "id": "e10m8",
+  "text": "tio minus åtta"
+ },
+ {
+  "id": "e10m9",
+  "text": "tio minus nio"
+ },
+ {
+  "id": "e10m10",
+  "text": "tio minus tio"
+ },
+ {
+  "id": "e11m1",
+  "text": "elva minus ett"
+ },
+ {
+  "id": "e11m2",
+  "text": "elva minus två"
+ },
+ {
+  "id": "e11m3",
+  "text": "elva minus tre"
+ },
+ {
+  "id": "e11m4",
+  "text": "elva minus fyra"
+ },
+ {
+  "id": "e11m5",
+  "text": "elva minus fem"
+ },
+ {
+  "id": "e11m6",
+  "text": "elva minus sex"
+ },
+ {
+  "id": "e11m7",
+  "text": "elva minus sju"
+ },
+ {
+  "id": "e11m8",
+  "text": "elva minus åtta"
+ },
+ {
+  "id": "e11m9",
+  "text": "elva minus nio"
+ },
+ {
+  "id": "e11m10",
+  "text": "elva minus tio"
+ },
+ {
+  "id": "e11m11",
+  "text": "elva minus elva"
+ },
+ {
+  "id": "e12m1",
+  "text": "tolv minus ett"
+ },
+ {
+  "id": "e12m2",
+  "text": "tolv minus två"
+ },
+ {
+  "id": "e12m3",
+  "text": "tolv minus tre"
+ },
+ {
+  "id": "e12m4",
+  "text": "tolv minus fyra"
+ },
+ {
+  "id": "e12m5",
+  "text": "tolv minus fem"
+ },
+ {
+  "id": "e12m6",
+  "text": "tolv minus sex"
+ },
+ {
+  "id": "e12m7",
+  "text": "tolv minus sju"
+ },
+ {
+  "id": "e12m8",
+  "text": "tolv minus åtta"
+ },
+ {
+  "id": "e12m9",
+  "text": "tolv minus nio"
+ },
+ {
+  "id": "e12m10",
+  "text": "tolv minus tio"
+ },
+ {
+  "id": "e12m11",
+  "text": "tolv minus elva"
+ },
+ {
+  "id": "e12m12",
+  "text": "tolv minus tolv"
+ },
+ {
+  "id": "e13m1",
+  "text": "tretton minus ett"
+ },
+ {
+  "id": "e13m2",
+  "text": "tretton minus två"
+ },
+ {
+  "id": "e13m3",
+  "text": "tretton minus tre"
+ },
+ {
+  "id": "e13m4",
+  "text": "tretton minus fyra"
+ },
+ {
+  "id": "e13m5",
+  "text": "tretton minus fem"
+ },
+ {
+  "id": "e13m6",
+  "text": "tretton minus sex"
+ },
+ {
+  "id": "e13m7",
+  "text": "tretton minus sju"
+ },
+ {
+  "id": "e13m8",
+  "text": "tretton minus åtta"
+ },
+ {
+  "id": "e13m9",
+  "text": "tretton minus nio"
+ },
+ {
+  "id": "e13m10",
+  "text": "tretton minus tio"
+ },
+ {
+  "id": "e13m11",
+  "text": "tretton minus elva"
+ },
+ {
+  "id": "e13m12",
+  "text": "tretton minus tolv"
+ },
+ {
+  "id": "e13m13",
+  "text": "tretton minus tretton"
+ },
+ {
+  "id": "e14m1",
+  "text": "fjorton minus ett"
+ },
+ {
+  "id": "e14m2",
+  "text": "fjorton minus två"
+ },
+ {
+  "id": "e14m3",
+  "text": "fjorton minus tre"
+ },
+ {
+  "id": "e14m4",
+  "text": "fjorton minus fyra"
+ },
+ {
+  "id": "e14m5",
+  "text": "fjorton minus fem"
+ },
+ {
+  "id": "e14m6",
+  "text": "fjorton minus sex"
+ },
+ {
+  "id": "e14m7",
+  "text": "fjorton minus sju"
+ },
+ {
+  "id": "e14m8",
+  "text": "fjorton minus åtta"
+ },
+ {
+  "id": "e14m9",
+  "text": "fjorton minus nio"
+ },
+ {
+  "id": "e14m10",
+  "text": "fjorton minus tio"
+ },
+ {
+  "id": "e14m11",
+  "text": "fjorton minus elva"
+ },
+ {
+  "id": "e14m12",
+  "text": "fjorton minus tolv"
+ },
+ {
+  "id": "e14m13",
+  "text": "fjorton minus tretton"
+ },
+ {
+  "id": "e14m14",
+  "text": "fjorton minus fjorton"
+ },
+ {
+  "id": "e15m1",
+  "text": "femton minus ett"
+ },
+ {
+  "id": "e15m2",
+  "text": "femton minus två"
+ },
+ {
+  "id": "e15m3",
+  "text": "femton minus tre"
+ },
+ {
+  "id": "e15m4",
+  "text": "femton minus fyra"
+ },
+ {
+  "id": "e15m5",
+  "text": "femton minus fem"
+ },
+ {
+  "id": "e15m6",
+  "text": "femton minus sex"
+ },
+ {
+  "id": "e15m7",
+  "text": "femton minus sju"
+ },
+ {
+  "id": "e15m8",
+  "text": "femton minus åtta"
+ },
+ {
+  "id": "e15m9",
+  "text": "femton minus nio"
+ },
+ {
+  "id": "e15m10",
+  "text": "femton minus tio"
+ },
+ {
+  "id": "e15m11",
+  "text": "femton minus elva"
+ },
+ {
+  "id": "e15m12",
+  "text": "femton minus tolv"
+ },
+ {
+  "id": "e15m13",
+  "text": "femton minus tretton"
+ },
+ {
+  "id": "e15m14",
+  "text": "femton minus fjorton"
+ },
+ {
+  "id": "e15m15",
+  "text": "femton minus femton"
+ },
+ {
+  "id": "e16m1",
+  "text": "sexton minus ett"
+ },
+ {
+  "id": "e16m2",
+  "text": "sexton minus två"
+ },
+ {
+  "id": "e16m3",
+  "text": "sexton minus tre"
+ },
+ {
+  "id": "e16m4",
+  "text": "sexton minus fyra"
+ },
+ {
+  "id": "e16m5",
+  "text": "sexton minus fem"
+ },
+ {
+  "id": "e16m6",
+  "text": "sexton minus sex"
+ },
+ {
+  "id": "e16m7",
+  "text": "sexton minus sju"
+ },
+ {
+  "id": "e16m8",
+  "text": "sexton minus åtta"
+ },
+ {
+  "id": "e16m9",
+  "text": "sexton minus nio"
+ },
+ {
+  "id": "e16m10",
+  "text": "sexton minus tio"
+ },
+ {
+  "id": "e16m11",
+  "text": "sexton minus elva"
+ },
+ {
+  "id": "e16m12",
+  "text": "sexton minus tolv"
+ },
+ {
+  "id": "e16m13",
+  "text": "sexton minus tretton"
+ },
+ {
+  "id": "e16m14",
+  "text": "sexton minus fjorton"
+ },
+ {
+  "id": "e16m15",
+  "text": "sexton minus femton"
+ },
+ {
+  "id": "e16m16",
+  "text": "sexton minus sexton"
+ },
+ {
+  "id": "e17m1",
+  "text": "sjutton minus ett"
+ },
+ {
+  "id": "e17m2",
+  "text": "sjutton minus två"
+ },
+ {
+  "id": "e17m3",
+  "text": "sjutton minus tre"
+ },
+ {
+  "id": "e17m4",
+  "text": "sjutton minus fyra"
+ },
+ {
+  "id": "e17m5",
+  "text": "sjutton minus fem"
+ },
+ {
+  "id": "e17m6",
+  "text": "sjutton minus sex"
+ },
+ {
+  "id": "e17m7",
+  "text": "sjutton minus sju"
+ },
+ {
+  "id": "e17m8",
+  "text": "sjutton minus åtta"
+ },
+ {
+  "id": "e17m9",
+  "text": "sjutton minus nio"
+ },
+ {
+  "id": "e17m10",
+  "text": "sjutton minus tio"
+ },
+ {
+  "id": "e17m11",
+  "text": "sjutton minus elva"
+ },
+ {
+  "id": "e17m12",
+  "text": "sjutton minus tolv"
+ },
+ {
+  "id": "e17m13",
+  "text": "sjutton minus tretton"
+ },
+ {
+  "id": "e17m14",
+  "text": "sjutton minus fjorton"
+ },
+ {
+  "id": "e17m15",
+  "text": "sjutton minus femton"
+ },
+ {
+  "id": "e17m16",
+  "text": "sjutton minus sexton"
+ },
+ {
+  "id": "e17m17",
+  "text": "sjutton minus sjutton"
+ },
+ {
+  "id": "e18m1",
+  "text": "arton minus ett"
+ },
+ {
+  "id": "e18m2",
+  "text": "arton minus två"
+ },
+ {
+  "id": "e18m3",
+  "text": "arton minus tre"
+ },
+ {
+  "id": "e18m4",
+  "text": "arton minus fyra"
+ },
+ {
+  "id": "e18m5",
+  "text": "arton minus fem"
+ },
+ {
+  "id": "e18m6",
+  "text": "arton minus sex"
+ },
+ {
+  "id": "e18m7",
+  "text": "arton minus sju"
+ },
+ {
+  "id": "e18m8",
+  "text": "arton minus åtta"
+ },
+ {
+  "id": "e18m9",
+  "text": "arton minus nio"
+ },
+ {
+  "id": "e18m10",
+  "text": "arton minus tio"
+ },
+ {
+  "id": "e18m11",
+  "text": "arton minus elva"
+ },
+ {
+  "id": "e18m12",
+  "text": "arton minus tolv"
+ },
+ {
+  "id": "e18m13",
+  "text": "arton minus tretton"
+ },
+ {
+  "id": "e18m14",
+  "text": "arton minus fjorton"
+ },
+ {
+  "id": "e18m15",
+  "text": "arton minus femton"
+ },
+ {
+  "id": "e18m16",
+  "text": "arton minus sexton"
+ },
+ {
+  "id": "e18m17",
+  "text": "arton minus sjutton"
+ },
+ {
+  "id": "e18m18",
+  "text": "arton minus arton"
+ },
+ {
+  "id": "e19m1",
+  "text": "nitton minus ett"
+ },
+ {
+  "id": "e19m2",
+  "text": "nitton minus två"
+ },
+ {
+  "id": "e19m3",
+  "text": "nitton minus tre"
+ },
+ {
+  "id": "e19m4",
+  "text": "nitton minus fyra"
+ },
+ {
+  "id": "e19m5",
+  "text": "nitton minus fem"
+ },
+ {
+  "id": "e19m6",
+  "text": "nitton minus sex"
+ },
+ {
+  "id": "e19m7",
+  "text": "nitton minus sju"
+ },
+ {
+  "id": "e19m8",
+  "text": "nitton minus åtta"
+ },
+ {
+  "id": "e19m9",
+  "text": "nitton minus nio"
+ },
+ {
+  "id": "e19m10",
+  "text": "nitton minus tio"
+ },
+ {
+  "id": "e19m11",
+  "text": "nitton minus elva"
+ },
+ {
+  "id": "e19m12",
+  "text": "nitton minus tolv"
+ },
+ {
+  "id": "e19m13",
+  "text": "nitton minus tretton"
+ },
+ {
+  "id": "e19m14",
+  "text": "nitton minus fjorton"
+ },
+ {
+  "id": "e19m15",
+  "text": "nitton minus femton"
+ },
+ {
+  "id": "e19m16",
+  "text": "nitton minus sexton"
+ },
+ {
+  "id": "e19m17",
+  "text": "nitton minus sjutton"
+ },
+ {
+  "id": "e19m18",
+  "text": "nitton minus arton"
+ },
+ {
+  "id": "e19m19",
+  "text": "nitton minus nitton"
+ },
+ {
+  "id": "e20m1",
+  "text": "tjugo minus ett"
+ },
+ {
+  "id": "e20m2",
+  "text": "tjugo minus två"
+ },
+ {
+  "id": "e20m3",
+  "text": "tjugo minus tre"
+ },
+ {
+  "id": "e20m4",
+  "text": "tjugo minus fyra"
+ },
+ {
+  "id": "e20m5",
+  "text": "tjugo minus fem"
+ },
+ {
+  "id": "e20m6",
+  "text": "tjugo minus sex"
+ },
+ {
+  "id": "e20m7",
+  "text": "tjugo minus sju"
+ },
+ {
+  "id": "e20m8",
+  "text": "tjugo minus åtta"
+ },
+ {
+  "id": "e20m9",
+  "text": "tjugo minus nio"
+ },
+ {
+  "id": "e20m10",
+  "text": "tjugo minus tio"
+ },
+ {
+  "id": "e20m11",
+  "text": "tjugo minus elva"
+ },
+ {
+  "id": "e20m12",
+  "text": "tjugo minus tolv"
+ },
+ {
+  "id": "e20m13",
+  "text": "tjugo minus tretton"
+ },
+ {
+  "id": "e20m14",
+  "text": "tjugo minus fjorton"
+ },
+ {
+  "id": "e20m15",
+  "text": "tjugo minus femton"
+ },
+ {
+  "id": "e20m16",
+  "text": "tjugo minus sexton"
+ },
+ {
+  "id": "e20m17",
+  "text": "tjugo minus sjutton"
+ },
+ {
+  "id": "e20m18",
+  "text": "tjugo minus arton"
+ },
+ {
+  "id": "e20m19",
+  "text": "tjugo minus nitton"
+ },
+ {
+  "id": "e20m20",
+  "text": "tjugo minus tjugo"
+ },
+ {
+  "id": "cn1",
+  "text": "Siffran ett. Hitta stenen med samma siffra."
+ },
+ {
+  "id": "cd1",
+  "text": "Siffran ett. Hitta stenen med en prick."
+ },
+ {
+  "id": "cn2",
+  "text": "Siffran två. Hitta stenen med samma siffra."
+ },
+ {
+  "id": "cd2",
+  "text": "Siffran två. Hitta stenen med två prickar."
+ },
+ {
+  "id": "cn3",
+  "text": "Siffran tre. Hitta stenen med samma siffra."
+ },
+ {
+  "id": "cd3",
+  "text": "Siffran tre. Hitta stenen med tre prickar."
+ },
+ {
+  "id": "cn4",
+  "text": "Siffran fyra. Hitta stenen med samma siffra."
+ },
+ {
+  "id": "cd4",
+  "text": "Siffran fyra. Hitta stenen med fyra prickar."
+ },
+ {
+  "id": "cn5",
+  "text": "Siffran fem. Hitta stenen med samma siffra."
+ },
+ {
+  "id": "cd5",
+  "text": "Siffran fem. Hitta stenen med fem prickar."
+ },
+ {
+  "id": "cn6",
+  "text": "Siffran sex. Hitta stenen med samma siffra."
+ },
+ {
+  "id": "cd6",
+  "text": "Siffran sex. Hitta stenen med sex prickar."
+ },
+ {
+  "id": "cn7",
+  "text": "Siffran sju. Hitta stenen med samma siffra."
+ },
+ {
+  "id": "cd7",
+  "text": "Siffran sju. Hitta stenen med sju prickar."
+ },
+ {
+  "id": "cn8",
+  "text": "Siffran åtta. Hitta stenen med samma siffra."
+ },
+ {
+  "id": "cd8",
+  "text": "Siffran åtta. Hitta stenen med åtta prickar."
+ },
+ {
+  "id": "cn9",
+  "text": "Siffran nio. Hitta stenen med samma siffra."
+ },
+ {
+  "id": "cd9",
+  "text": "Siffran nio. Hitta stenen med nio prickar."
+ },
+ {
+  "id": "cn10",
+  "text": "Siffran tio. Hitta stenen med samma siffra."
+ },
+ {
+  "id": "cd10",
+  "text": "Siffran tio. Hitta stenen med tio prickar."
+ },
+ {
+  "id": "ml-lov",
+  "text": "Hitta den sten som är likadan som lövet."
+ },
+ {
+  "id": "ml-fjad",
+  "text": "Hitta den sten som är likadan som fjädern."
+ },
+ {
+  "id": "ml-fjarl",
+  "text": "Hitta den sten som är likadan som fjärilen."
+ },
+ {
+  "id": "ml-blom",
+  "text": "Hitta den sten som är likadan som blomman."
+ },
+ {
+  "id": "ml-svamp",
+  "text": "Hitta den sten som är likadan som svampen."
+ },
+ {
+  "id": "ml-ollon",
+  "text": "Hitta den sten som är likadan som ekollonet."
+ },
+ {
+  "id": "ml-bar",
+  "text": "Hitta den sten som är likadan som blåbäret."
+ },
+ {
+  "id": "ml-stjarna",
+  "text": "Hitta den sten som är likadan som stjärnan."
  }
 ]

@@ -48,6 +48,26 @@ export const LINES = [
   ['tilskatten', 'till skogsskatten!'],
 ];
 
+// Hela uttryck och meningar, inspelade i ett stycke: ord som sys ihop ett och ett låter hackigt
+// (varje klipp har eget tonfall och egen tystnad). Tredje värdet är det som sägs, när det skiljer sig.
+const WHOLE = [];
+for (let s = 2; s <= 20; s += 1) {
+  for (let a = 1; a < s; a += 1) WHOLE.push([`e${a}p${s - a}`, `${a} plus ${s - a}`, `${NUMS[a]} plus ${NUMS[s - a]}`]);
+}
+for (let a = 2; a <= 20; a += 1) {
+  for (let b = 1; b <= a; b += 1) WHOLE.push([`e${a}m${b}`, `${a} minus ${b}`, `${NUMS[a]} minus ${NUMS[b]}`]);
+}
+for (let n = 1; n <= 10; n += 1) {
+  WHOLE.push([`cn${n}`, `Siffran ${n}. Hitta stenen med samma siffra.`, `Siffran ${NUMS[n]}. Hitta stenen med samma siffra.`]);
+  WHOLE.push([`cd${n}`, `Siffran ${n}. Hitta stenen med ${n} prickar.`,
+    n === 1 ? 'Siffran ett. Hitta stenen med en prick.' : `Siffran ${NUMS[n]}. Hitta stenen med ${NUMS[n]} prickar.`]);
+}
+for (const [id, def] of [['lov', 'lövet'], ['fjad', 'fjädern'], ['fjarl', 'fjärilen'], ['blom', 'blomman'],
+  ['svamp', 'svampen'], ['ollon', 'ekollonet'], ['bar', 'blåbäret'], ['stjarna', 'stjärnan']]) {
+  WHOLE.push([`ml-${id}`, `Hitta den sten som är likadan som ${def}.`]);
+}
+LINES.push(...WHOLE);
+
 const TABLE = [...LINES].sort((a, b) => b[1].length - a[1].length);
 
 // Gör om en mening till en följd av ljudklipp. Allt som inte finns hoppas över.
@@ -89,10 +109,16 @@ export function stopSpeech() {
 
 export function playClips(ids) {
   stopSpeech();
+  // alla klipp hämtas direkt, så nästa börjar utan paus när det förra är slut
+  const clips = ids.map((id) => {
+    const a = new Audio(`${base}ljud/${id}.mp3`);
+    a.preload = 'auto';
+    return a;
+  });
   let i = 0;
   const next = () => {
-    if (i >= ids.length) return;
-    const audio = new Audio(`${base}ljud/${ids[i]}.mp3`);
+    if (i >= clips.length) return;
+    const audio = clips[i];
     i += 1;
     current = audio;
     audio.onended = next;
