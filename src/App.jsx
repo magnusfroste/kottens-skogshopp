@@ -382,6 +382,27 @@ export default function App() {
           />
 
           <p className="rostkredit"><a href="larare.html#rosten">Röst: OmniVoice · CC BY-NC</a></p>
+
+          <details className="vuxen">
+            <summary>För dig som är vuxen</summary>
+            <p>
+              Kottens skogshopp tränar taluppfattning och mönster igenkänning enligt Lgr22:
+              centralt innehåll MA.1–3.1.1 (naturliga tal och deras egenskaper), MA.1–3.1.6
+              (rimlighetsbedömning) och MA.1–3.2.3 (geometriska mönster). Tänkt för förskoleklass
+              till årskurs 2.
+            </p>
+            <p>
+              Fyra banor: räkna (plus och minus), hitta samma symbol, fortsätt mönstret och samma
+              antal. Barnet får ett tydligt svar direkt, ett försök till och stjärnor som sparas på
+              enheten. Inget konto, ingen spårning och inget skickas någonstans – framsteg ligger i
+              webbläsarens localStorage. Alla repliker är inlästa på svenska och spelas från appens
+              egna filer, så appen fungerar utan internet.
+            </p>
+            <p>
+              Röst: OmniVoice (k2-fsa) · CC BY-NC. Mer om rösten, källor och licenser finns på{' '}
+              <a href="larare.html">sidan för lärare</a>. Version 1 · uppdaterad 3 december 2026.
+            </p>
+          </details>
         </main>
       )}
 
