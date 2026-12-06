@@ -22,6 +22,10 @@ import {
   stopSpeech,
 } from './game.js';
 
+// Skolappar's snippet (kotten.js from skolappar.org, loaded in index.html) counts rounds for
+// class mode; nothing else is sent.
+const report = (name, value) => window.skolappar?.event(name, value);
+
 // Kotten börjar på vänstra stranden och ska över bäcken till Grodan.
 const START = { wide: { x: 9, y: 66 }, tall: { x: 8, y: 88 } };
 const FRIEND = { wide: { x: 91, y: 46 }, tall: { x: 52, y: 14 } };
@@ -148,6 +152,7 @@ export default function App() {
   const [stoneState, setStoneState] = useState({});
   const [locked, setLocked] = useState(false);
   const timers = useRef([]);
+  const firstTry = useRef(0); // tasks right at the first try this crossing, for the round report
   const sceneRef = useRef(null);
   const boxRef = useRef({ w: 0, h: 0 });
 
@@ -214,6 +219,10 @@ export default function App() {
       setLocked(false);
       setHopping(false);
       setScreen('play');
+      firstTry.current = 0;
+      report('round_start');
+      const track = TRACKS.find((t) => t.levels.some((x) => x.id === l.id));
+      if (track) report('level', track.levels.findIndex((x) => x.id === l.id) + 1);
       if (save.sound) speak(taskSpeech(first));
     },
     [clearTimers, save.sound, shape, wide],
@@ -248,6 +257,8 @@ export default function App() {
       setPos(landing);
       setPerch(landing);
       const next = progress + 1;
+      if (tries === 0) firstTry.current += 1;
+      if (next >= GOAL) report('round_done', Math.round((100 * firstTry.current) / GOAL));
       const newStreak = tries === 0 ? streak + 1 : 0;
       // Tre rätt i rad utan att gissa: Kotten jublar lite extra.
       const cheer = newStreak > 0 && newStreak % 3 === 0;
@@ -286,6 +297,7 @@ export default function App() {
     } else {
       const newTries = tries + 1;
       setTries(newTries);
+      report('hint');
       setStreak(0);
       if (newTries >= 3) setHeat((h) => Math.max(0, h - 1));
       setStoneState({ [index]: 'wrong' });
