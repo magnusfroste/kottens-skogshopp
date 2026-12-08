@@ -417,6 +417,7 @@ export default function App() {
               Rösten är gjord med ElevenLabs. Mer om rösten, källor och licenser finns på{' '}
               <a href="larare.html">sidan för lärare</a>. Version 6 · uppdaterad 4 december 2026.
             </p>
+            <p><a href="https://www.skolappar.org/app/kottens-skogshopp">Mer om appen på Skolappar</a></p>
           </details>
         </main>
       )}
